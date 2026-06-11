@@ -1,0 +1,14 @@
+{
+    "name": "josecare/agendlyapp",
+    "description": "AgendlyApp — sistema de agendamiento SaaS",
+    "type": "project",
+    "license": "proprietary",
+    "require": {
+        "php": ">=8.2 <8.5",
+        "phpmailer/phpmailer": "^6.9"
+    },
+    "config": {
+        "vendor-dir": "vendor",
+        "sort-packages": true
+    }
+}

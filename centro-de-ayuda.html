@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" id="meta-desc" content="Centro de Ayuda — AgendlyApp. Guías paso a paso, preguntas frecuentes y tutoriales para sacar el máximo provecho de tu sistema de agendamientos.">
+    <title id="page-title">Centro de Ayuda — AgendlyApp</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* ========== RESET & BASE ========== */
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0f172a;
+            color: #cbd5e1;
+            line-height: 1.8;
+            min-height: 100vh;
+        }
+
+        /* ========== HEADER / NAV ========== */
+        .navbar {
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(99, 102, 241, 0.15);
+            padding: 0 20px;
+        }
+        .nav-container {
+            max-width: 1200px; margin: 0 auto;
+            display: flex; align-items: center; justify-content: space-between;
+            height: 64px;
+        }
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        .nav-logo {
+            display: flex; align-items: center; gap: 10px;
+            text-decoration: none; color: #fff; font-family: 'Outfit', sans-serif;
+            font-weight: 700; font-size: 1.3rem;
+        }
+        .nav-logo i {
+            font-size: 1.5rem;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .nav-back {
+            display: inline-flex; align-items: center; gap: 8px;
+            color: #94a3b8; text-decoration: none; font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+        .nav-back:hover { color: #6366f1; }
+
+        /* Botón de Idioma */
+        .lang-switcher {
+            background: rgba(99, 102, 241, 0.1);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            color: #fff;
+            padding: 5px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        .lang-switcher:hover {
+            background: #6366f1;
+        }
+
+        /* ========== HERO BANNER ========== */
+        .page-hero {
+            padding: 120px 20px 60px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .page-hero::before {
+            content: '';
+            position: absolute; top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: radial-gradient(circle at 30% 40%, rgba(99, 102, 241, 0.12) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 60%, rgba(139, 92, 246, 0.08) 0%, transparent 50%);
+            animation: heroFloat 20s ease-in-out infinite alternate;
+        }
+        @keyframes heroFloat {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            100% { transform: translate(-2%, 2%) rotate(3deg); }
+        }
+        .page-hero h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 800; color: #fff;
+            position: relative;
+            margin-bottom: 15px;
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #6366f1, #a78bfa, #6366f1);
+            background-size: 200% auto;
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 4s ease infinite;
+        }
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% center; }
+            50% { background-position: 100% center; }
+        }
+        .page-hero .subtitle {
+            font-size: 1.05rem; color: #94a3b8;
+            max-width: 650px; margin: 0 auto;
+            position: relative;
+        }
+
+        /* ========== SEARCH BAR ========== */
+        .search-wrapper {
+            max-width: 520px; margin: 30px auto 0;
+            position: relative;
+        }
+        .search-wrapper input {
+            width: 100%;
+            padding: 16px 20px 16px 50px;
+            background: rgba(30, 41, 59, 0.7);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            border-radius: 14px;
+            color: #e2e8f0;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        .search-wrapper input:focus {
+            border-color: #6366f1;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+        }
+        .search-wrapper i {
+            position: absolute;
+            left: 18px; top: 50%;
+            transform: translateY(-50%);
+            color: #64748b;
+            font-size: 1rem;
+        }
+
+        /* ========== CONTENT ========== */
+        .content-wrapper {
+            max-width: 900px; margin: 0 auto;
+            padding: 0 20px 80px;
+        }
+
+        /* ========== QUICK START ========== */
+        .quick-start-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 50px;
+        }
+        .qs-card {
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid rgba(99, 102, 241, 0.1);
+            border-radius: 16px;
+            padding: 28px;
+            text-align: center;
+            transition: all 0.3s;
+            cursor: default;
+        }
+        .qs-card:hover {
+            border-color: rgba(99, 102, 241, 0.3);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(99, 102, 241, 0.1);
+        }
+        .qs-card .qs-icon {
+            width: 52px; height: 52px;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.15), rgba(139, 92, 246, 0.15));
+            border-radius: 14px;
+            display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 16px;
+            font-size: 1.2rem; color: #a5b4fc;
+            transition: all 0.3s;
+        }
+        .qs-card:hover .qs-icon {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: white;
+        }
+        .qs-card h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1rem; color: #e2e8f0;
+            margin-bottom: 6px;
+        }
+        .qs-card p {
+            font-size: 0.82rem;
+            color: #94a3b8;
+        }
+
+        /* ========== FAQ / SECTIONS ========== */
+        .help-category {
+            margin-bottom: 40px;
+        }
+        .help-category-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.3rem; font-weight: 700;
+            color: #e2e8f0;
+            margin-bottom: 18px;
+            display: flex; align-items: center; gap: 12px;
+        }
+        .help-category-title .cat-icon {
+            width: 38px; height: 38px;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(139, 92, 246, 0.2));
+            border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1rem; color: #a5b4fc;
+        }
+
+        .faq-item {
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid rgba(99, 102, 241, 0.1);
+            border-radius: 14px;
+            margin-bottom: 12px;
+            overflow: hidden;
+            transition: border-color 0.3s;
+        }
+        .faq-item:hover {
+            border-color: rgba(99, 102, 241, 0.25);
+        }
+        .faq-question {
+            width: 100%;
+            padding: 18px 22px;
+            background: none;
+            border: none;
+            color: #e2e8f0;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            transition: color 0.3s;
+        }
+        .faq-question:hover { color: #a5b4fc; }
+        .faq-question i {
+            font-size: 0.8rem;
+            color: #6366f1;
+            transition: transform 0.3s;
+        }
+        .faq-item.open .faq-question i {
+            transform: rotate(180deg);
+        }
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.3s ease;
+            padding: 0 22px;
+        }
+        .faq-item.open .faq-answer {
+            max-height: 3200px;
+            padding: 0 22px 20px;
+        }
+        .faq-item[id] {
+            scroll-margin-top: 88px;
+        }
+        .faq-answer p {
+            font-size: 0.9rem;
+            color: #94a3b8;
+            line-height: 1.7;
+        }
+        .faq-answer ul {
+            list-style: none; padding: 0; margin: 10px 0;
+        }
+        .faq-answer ul li {
+            position: relative; padding-left: 22px;
+            margin-bottom: 8px; font-size: 0.88rem; color: #94a3b8;
+        }
+        .faq-answer ul li::before {
+            content: '';
+            position: absolute; left: 0; top: 8px;
+            width: 7px; height: 7px;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            border-radius: 50%;
+        }
+
+        /* ========== CTA ========== */
+        .help-cta {
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid rgba(99, 102, 241, 0.15);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            margin-top: 40px;
+        }
+        .help-cta h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.3rem; color: #e2e8f0;
+            margin-bottom: 10px;
+        }
+        .help-cta p {
+            color: #94a3b8; font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+        .help-cta a {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 14px 28px;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: white;
+            border-radius: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .help-cta a:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(99, 102, 241, 0.3);
+        }
+
+        /* ========== FOOTER ========== */
+        .footer {
+            border-top: 1px solid rgba(99, 102, 241, 0.1);
+            padding: 30px 20px;
+            text-align: center;
+            color: #475569; font-size: 0.85rem;
+        }
+        .footer a { color: #818cf8; text-decoration: none; }
+        .footer a:hover { color: #a5b4fc; }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 768px) {
+            .quick-start-grid { grid-template-columns: 1fr; }
+            .faq-question { font-size: 0.88rem; padding: 14px 16px; }
+            .faq-answer { padding: 0 16px; }
+            .faq-item.open .faq-answer { padding: 0 16px 16px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <i class="fas fa-calendar-check"></i>
+                <span>AgendlyApp</span>
+            </a>
+            <div class="nav-right">
+                <button class="lang-switcher" onclick="switchLanguage()" id="langBtn">EN</button>
+                <a href="index.html" class="nav-back" id="nav-back-text">
+                    <i class="fas fa-arrow-left"></i> Volver al inicio
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="page-hero">
+        <h1 id="hero-title"><i class="fas fa-life-ring"></i> Centro de <span class="gradient-text">Ayuda</span></h1>
+        <p class="subtitle" id="hero-subtitle">Todo lo que necesitas saber para sacar el máximo provecho de AgendlyApp. Guías paso a paso, preguntas frecuentes y soluciones rápidas.</p>
+        <div class="search-wrapper">
+            <i class="fas fa-search"></i>
+            <input type="text" id="searchInput" placeholder="Buscar en el Centro de Ayuda..." autocomplete="off">
+        </div>
+    </section>
+
+    <div class="content-wrapper">
+
+        <div class="quick-start-grid">
+            <div class="qs-card">
+                <div class="qs-icon"><i class="fas fa-rocket"></i></div>
+                <h3 data-key="qs-1-title">Primeros Pasos</h3>
+                <p data-key="qs-1-desc">Configura tu cuenta en 5 minutos</p>
+            </div>
+            <div class="qs-card">
+                <div class="qs-icon"><i class="fas fa-calendar-plus"></i></div>
+                <h3 data-key="qs-2-title">Gestión de Eventos</h3>
+                <p data-key="qs-2-desc">Crea, edita y organiza tu agenda</p>
+            </div>
+            <div class="qs-card">
+                <div class="qs-icon"><i class="fas fa-users-cog"></i></div>
+                <h3 data-key="qs-3-title">Administración</h3>
+                <p data-key="qs-3-desc">Usuarios, roles y sucursales</p>
+            </div>
+        </div>
+
+        <div id="faq-content"></div>
+
+        <div class="help-cta">
+            <h3 id="cta-title">¿No encontraste lo que buscabas?</h3>
+            <p id="cta-desc">Nuestro equipo de soporte está listo para ayudarte con cualquier duda adicional.</p>
+            <a href="contacto.html" id="cta-btn"><i class="fas fa-envelope"></i> Contactar Soporte</a>
+        </div>
+
+    </div>
+
+    <footer class="footer" id="footer-text">
+        <p>&copy; 2026 AgendlyApp. Todos los derechos reservados. | <a href="terminos-de-uso.html">Términos de Uso</a> | <a href="politica-de-privacidad.html">Privacidad</a> | <a href="index.html">Inicio</a></p>
+    </footer>
+
+    <script>
+    /* ========== TRADUCCIONES ========== */
+    const translations = {
+        es: {
+            title: "Centro de Ayuda — AgendlyApp",
+            meta: "Centro de Ayuda — AgendlyApp. Guías paso a paso, preguntas frecuentes y tutoriales para sacar el máximo provecho de tu sistema de agendamientos.",
+            navBack: "<i class='fas fa-arrow-left'></i> Volver al inicio",
+            heroTitle: "<i class='fas fa-life-ring'></i> Centro de <span class='gradient-text'>Ayuda</span>",
+            heroSubtitle: "Todo lo que necesitas saber para sacar el máximo provecho de AgendlyApp. Guías paso a paso, preguntas frecuentes y soluciones rápidas.",
+            searchPlaceholder: "Buscar en el Centro de Ayuda...",
+            qs1Title: "Primeros Pasos",
+            qs1Desc: "Configura tu cuenta en 5 minutos",
+            qs2Title: "Gestión de Eventos",
+            qs2Desc: "Crea, edita y organiza tu agenda",
+            qs3Title: "Administración",
+            qs3Desc: "Usuarios, roles y sucursales",
+            ctaTitle: "¿No encontraste lo que buscabas?",
+            ctaDesc: "Nuestro equipo de soporte está listo para ayudarte con cualquier duda adicional.",
+            ctaBtn: "<i class='fas fa-envelope'></i> Contactar Soporte",
+            footer: "&copy; 2026 AgendlyApp. Todos los derechos reservados. | <a href='terminos-de-uso.html'>Términos de Uso</a> | <a href='politica-de-privacidad.html'>Privacidad</a> | <a href='index.html'>Inicio</a>",
+            categories: [
+                {
+                    title: "Primeros Pasos",
+                    icon: "fa-flag-checkered",
+                    items: [
+                        {
+                            q: "¿Cómo registro mi empresa en AgendlyApp?",
+                            a: "<p>Registrar tu empresa es rápido y sencillo:</p><ul><li>Desde la página de inicio, haz clic en <strong>'Registro'</strong> o <strong>'Comenzar Gratis'</strong>.</li><li>Completa los datos de tu empresa: nombre, RIF, dirección, correo electrónico, nombre de usuario y contraseña.</li><li>Recibirás un <strong>código de verificación de 6 dígitos</strong> en el correo que proporcionaste.</li><li>Ingresa el código en el formulario y tu cuenta quedará activa de inmediato.</li></ul><p>El primer usuario registrado es automáticamente el <strong>Administrador</strong> de la empresa.</p>"
+                        },
+                        {
+                            q: "¿Cómo inicio sesión?",
+                            a: "<p>Haz clic en <strong>'Login'</strong> desde la página de inicio. Ingresa tu nombre de usuario o correo electrónico junto con tu contraseña. Serás redirigido automáticamente a tu panel de control (Dashboard).</p>"
+                        },
+                        {
+                            q: "¿Qué hago si olvidé mi contraseña?",
+                            a: "<p>Contacta al administrador de tu empresa para que restablezca tu contraseña desde el módulo <strong>Administrar → Modificar Usuario</strong>. Si eres el administrador único, escribe a <a href='contacto.html' style='color:#818cf8;'>nuestro equipo de soporte</a> para asistirte.</p>"
+                        }
+                    ]
+                },
+                {
+                    title: "Gestión de Eventos",
+                    icon: "fa-calendar-alt",
+                    items: [
+                        {
+                            q: "¿Cómo creo un nuevo evento?",
+                            a: "<p>Existen dos formas de crear un evento:</p><ul><li><strong>Haciendo clic en un día vacío</strong> del calendario: se abrirá automáticamente el formulario de creación con la fecha preseleccionada.</li><li><strong>Usando el botón '+'</strong> que se muestra de forma permanente en la parte inferior del calendario.</li></ul><p>En el formulario puedes configurar: nombre del evento, fecha, hora, descripción, tipo de reunión (presencial o Zoom) y notificaciones.</p>"
+                        },
+                        {
+                            q: "¿Puedo crear eventos en fechas pasadas?",
+                            a: "<p><strong>No.</strong> AgendlyApp no permite crear eventos en fechas anteriores a la fecha actual. Esta restricción se aplica tanto al hacer clic en el calendario como al seleccionar manualmente la fecha en el modal de creación.</p>"
+                        },
+                        {
+                            q: "¿Cómo configuro las notificaciones de un evento?",
+                            a: "<p>Al crear o editar un evento, encontrarás la sección <strong>'Notificación (antes del evento)'</strong> donde puedes configurar:</p><ul><li><strong>Horas antes:</strong> cuántas horas antes del evento se enviará el recordatorio.</li><li><strong>Minutos antes:</strong> cuántos minutos antes del evento se enviará el recordatorio.</li><li><strong>Repetir recordatorio:</strong> frecuencia de repetición del recordatorio (en minutos) o 'No repetir'.</li></ul><p>Las notificaciones se envían por <strong>correo electrónico</strong> y/o <strong>WhatsApp</strong>, dependiendo de la configuración de tu cuenta.</p>"
+                        }
+                    ]
+                },
+                {
+                    title: "Integración con Zoom",
+                    icon: "fa-video",
+                    items: [
+                        {
+                            anchor: "zoom-add-app",
+                            q: "Agregar la integración con Zoom (guía paso a paso)",
+                            a: "<p>Esta guía describe cómo un usuario final <strong>añade y autoriza</strong> la integración entre AgendlyApp y Zoom.</p><ol><li><strong>Si entras desde el enlace de Zoom</strong> (instalación &quot;From your site&quot; / Direct Landing): tu sitio debe mostrar primero el <strong>login</strong> si no hay sesión, o el <strong>panel</strong> con el control de Zoom si ya iniciaste sesión. En AgendlyApp eso se resuelve con la ruta dedicada <code>zoom_landing.php</code> en la raíz del agendamiento.</li><li>Abre el sitio de AgendlyApp e <strong>inicia sesión</strong> con tu usuario y contraseña.</li><li>Entra al <strong>panel (Dashboard)</strong> con la vista de <strong>agenda / calendario</strong>.</li><li>Pulsa el botón <strong>«Conectar Zoom»</strong> (badge junto al calendario). Se abrirá una <strong>ventana emergente</strong> hacia la página de inicio de sesión o autorización de Zoom.</li><li>Si Zoom lo pide, inicia sesión con la <strong>cuenta de Zoom</strong> que deseas vincular (no tiene por qué ser el mismo correo que AgendlyApp).</li><li>Revisa los permisos solicitados y pulsa <strong>«Autorizar» / «Permitir»</strong>.</li><li>Cuando termine correctamente, la ventana mostrará un mensaje de éxito y el panel mostrará <strong>«Zoom Activo»</strong>. Si no se actualiza, recarga la página del panel.</li></ol><p><strong>Requisitos previos:</strong></p><ul><li>Cuenta de Zoom válida (gratuita o de pago).</li><li>Navegador que permita <strong>ventanas emergentes</strong> para el dominio de AgendlyApp.</li><li>Conexión por <strong>HTTPS</strong> (sitio seguro).</li><li>Si tu organización usa la app mientras está en revisión en Zoom Marketplace, el administrador de la app puede tener que <strong>invitarte como usuario de prueba</strong> en Zoom; si ves «Application not found», consulta la <a href='#zoom-troubleshooting' style='color:#818cf8;'>guía de solución de problemas</a>.</li></ul><p>Si algo falla durante estos pasos, usa la sección <a href='#zoom-troubleshooting' style='color:#818cf8;'><strong>Solución de problemas al conectar Zoom</strong></a>.</p>"
+                        },
+                        {
+                            anchor: "zoom-troubleshooting",
+                            q: "Solución de problemas al conectar Zoom",
+                            a: "<p><strong>Ventana emergente bloqueada</strong></p><p>El navegador puede bloquear la ventana de Zoom. Permite ventanas emergentes para el sitio de AgendlyApp y vuelve a pulsar «Conectar Zoom».</p><p><strong>«Sesión de autorización inválida o expirada»</strong></p><p>Cierra la ventana de Zoom, vuelve al panel y pulsa de nuevo «Conectar Zoom». No dejes el flujo abierto demasiado tiempo sin completarlo.</p><p><strong>«Application not found» en Zoom</strong></p><p>Suele ocurrir si la aplicación de Zoom aún no está publicada para todo el mundo: solo ciertas cuentas pueden autorizarla. Tu administrador debe añadir tu correo de Zoom como usuario de prueba o completar la publicación en Zoom App Marketplace. Mientras tanto, prueba con la cuenta de Zoom indicada por tu organización.</p><p><strong>Error de redirección o dominio (www / sin www)</strong></p><p>La URL del sitio debe coincidir con la configuración registrada en Zoom (incluido el uso de <code>www</code>). Usa siempre la misma dirección que te dio tu administrador.</p><p><strong>La reunión no se crea o no hay enlace</strong></p><p>Comprueba que el badge indique <strong>Zoom Activo</strong>, que el evento sea tipo <strong>Zoom Meeting</strong> y que tu plan permita Zoom. Si persiste el problema, contacta a <a href='contacto.html' style='color:#818cf8;'>soporte</a> indicando fecha y hora del intento.</p>"
+                        },
+                        {
+                            anchor: "zoom-usage",
+                            q: "Uso: reuniones Zoom desde AgendlyApp",
+                            a: "<p><strong>Función: crear un evento con videollamada Zoom</strong></p><p><strong>Caso de uso:</strong> Agendas una cita y quieres que se genere automáticamente una reunión en Zoom y un enlace para compartir con el cliente.</p><p><strong>Requisitos previos:</strong></p><ul><li>Tener la integración en estado <strong>Zoom Activo</strong> (haber completado la guía de <a href='#zoom-add-app' style='color:#818cf8;'>Agregar la integración</a>).</li><li>En el formulario de evento, elegir tipo de reunión <strong>«Zoom Meeting»</strong>.</li><li>Si el formulario lo exige, indicar <strong>correo del cliente</strong> para notificaciones.</li><li>Que el <strong>plan</strong> de tu empresa permita la función Zoom, si aplica.</li></ul><p><strong>Qué hace la aplicación:</strong> al guardar el evento, AgendlyApp solicita a Zoom crear la reunión asociada, guarda el identificador y el <strong>enlace de unión</strong> en el evento y puede incluirlo en los correos de recordatorio según tu configuración.</p><p><strong>Otras acciones:</strong> puedes editar o eliminar el evento en el calendario como siempre; eliminar el evento en AgendlyApp no borra automáticamente la reunión en el historial de Zoom de tu cuenta, pero dejarás de gestionarla desde la agenda.</p>"
+                        },
+                        {
+                            anchor: "zoom-remove-app",
+                            q: "Quitar la integración, desautorizar Zoom y datos del usuario",
+                            a: "<p><strong>1) Desde AgendlyApp (recomendado)</strong></p><p>En el panel, con la integración activa, pulsa el badge <strong>«Zoom Activo»</strong> y confirma <strong>desconectar</strong>. La aplicación deja de tener tokens válidos para tu cuenta y revoca el acceso del lado de Zoom cuando corresponda.</p><p><strong>2) Desde tu cuenta Zoom</strong></p><p>Inicia sesión en <a href='https://zoom.us' target='_blank' rel='noopener noreferrer' style='color:#818cf8;'>zoom.us</a>. En la configuración de tu perfil o cuenta, abre la sección de <strong>aplicaciones conectadas / integraciones / apps instaladas</strong> (el nombre exacto puede variar según tu tipo de cuenta), localiza <strong>AgendlyApp</strong> o la integración OAuth de tu organización y <strong>revoca el acceso</strong> o desinstala la app. Puedes consultar la ayuda oficial de Zoom sobre gestión de aplicaciones si no encuentras el menú.</p><p><strong>Implicaciones de desautorizar</strong></p><ul><li>No podrás crear <strong>nuevos</strong> eventos con reunión Zoom hasta volver a conectar.</li><li>Los <strong>tokens OAuth</strong> y los datos de vinculación Zoom asociados a tu usuario se <strong>eliminan</strong> en los sistemas de AgendlyApp, salvo obligación legal de conservación.</li><li>Los <strong>eventos ya creados</strong> pueden seguir mostrando en la agenda el texto del enlace o notas que se guardaron en su momento; esos datos son un <strong>histórico en tu cuenta AgendlyApp</strong>, no implican que la integración siga activa.</li></ul><p>Para dudas sobre borrado de datos personales, consulta también nuestra <a href='politica-de-privacidad.html' style='color:#818cf8;'>Política de privacidad</a> o <a href='contacto.html' style='color:#818cf8;'>contacto</a>.</p>"
+                        }
+                    ]
+                }
+            ]
+        },
+        en: {
+            title: "Help Center — AgendlyApp",
+            meta: "Help Center — AgendlyApp. Step-by-step guides, FAQs, and tutorials to get the most out of your scheduling system.",
+            navBack: "<i class='fas fa-arrow-left'></i> Back to home",
+            heroTitle: "<i class='fas fa-life-ring'></i> Help <span class='gradient-text'>Center</span>",
+            heroSubtitle: "Everything you need to know to get the most out of AgendlyApp. Step-by-step guides, FAQs, and quick solutions.",
+            searchPlaceholder: "Search the Help Center...",
+            qs1Title: "Getting Started",
+            qs1Desc: "Set up your account in 5 minutes",
+            qs2Title: "Event Management",
+            qs2Desc: "Create, edit and organize your agenda",
+            qs3Title: "Administration",
+            qs3Desc: "Users, roles and branches",
+            ctaTitle: "Didn't find what you were looking for?",
+            ctaDesc: "Our support team is ready to help with any additional questions.",
+            ctaBtn: "<i class='fas fa-envelope'></i> Contact Support",
+            footer: "&copy; 2026 AgendlyApp. All rights reserved. | <a href='terminos-de-uso.html'>Terms of Use</a> | <a href='politica-de-privacidad.html'>Privacy</a> | <a href='index.html'>Home</a>",
+            categories: [
+                {
+                    title: "Getting Started",
+                    icon: "fa-flag-checkered",
+                    items: [
+                        {
+                            q: "How do I register my company on AgendlyApp?",
+                            a: "<p>Registering your company is quick and easy:</p><ul><li>From the home page, click on <strong>'Register'</strong> or <strong>'Start Free'</strong>.</li><li>Complete your company details: name, Tax ID, address, email, username, and password.</li><li>You will receive a <strong>6-digit verification code</strong> in the email provided.</li><li>Enter the code in the form and your account will be active immediately.</li></ul><p>The first registered user is automatically the <strong>Administrator</strong> of the company.</p>"
+                        },
+                        {
+                            q: "How do I log in?",
+                            a: "<p>Click <strong>'Login'</strong> from the home page. Enter your username or email along with your password. You will be automatically redirected to your control panel (Dashboard).</p>"
+                        },
+                        {
+                            q: "What do I do if I forgot my password?",
+                            a: "<p>Contact your company administrator to reset your password from the <strong>Manage → Modify User</strong> module. If you are the sole administrator, write to <a href='contacto.html' style='color:#818cf8;'>our support team</a> for assistance.</p>"
+                        }
+                    ]
+                },
+                {
+                    title: "Event Management",
+                    icon: "fa-calendar-alt",
+                    items: [
+                        {
+                            q: "How do I create a new event?",
+                            a: "<p>There are two ways to create an event:</p><ul><li><strong>Clicking on an empty day</strong> in the calendar: the creation form will open automatically with the pre-selected date.</li><li><strong>Using the '+' button</strong> shown permanently at the bottom of the calendar.</li></ul><p>In the form you can configure: event name, date, time, description, meeting type (in-person or Zoom), and notifications.</p>"
+                        },
+                        {
+                            q: "Can I create events on past dates?",
+                            a: "<p><strong>No.</strong> AgendlyApp does not allow creating events on dates prior to the current date. This restriction applies both to clicking on the calendar and manually selecting the date in the creation modal.</p>"
+                        },
+                        {
+                            q: "How do I configure event notifications?",
+                            a: "<p>When creating or editing an event, you will find the <strong>'Notification (before event)'</strong> section where you can configure: </p><ul><li><strong>Hours before:</strong> how many hours before the event the reminder will be sent.</li><li><strong>Minutes before:</strong> how many minutes before the event the reminder will be sent.</li><li><strong>Repeat reminder:</strong> reminder repetition frequency (in minutes) or 'Do not repeat'.</li></ul><p>Notifications are sent by <strong>email</strong> and/or <strong>WhatsApp</strong>, depending on your account settings.</p>"
+                        }
+                    ]
+                },
+                {
+                    title: "Zoom Integration",
+                    icon: "fa-video",
+                    items: [
+                        {
+                            anchor: "zoom-add-app",
+                            q: "Adding the Zoom integration (step-by-step)",
+                            a: "<p>This guide explains how an end user <strong>adds and authorizes</strong> the integration between AgendlyApp and Zoom.</p><ol><li><strong>If you land from Zoom</strong> (&quot;From your site&quot; / Direct Landing install): the site must show <strong>login</strong> first when there is no session, or the <strong>dashboard</strong> with the Zoom control when you are already signed in. AgendlyApp uses the dedicated path <code>zoom_landing.php</code> under the <code>/agendamiento/</code> folder.</li><li>Open the AgendlyApp website and <strong>log in</strong> with your username and password.</li><li>Go to the <strong>Dashboard</strong> with the <strong>calendar / agenda</strong> view.</li><li>Click <strong>«Connect Zoom»</strong> (badge near the calendar). A <strong>pop-up</strong> opens toward Zoom sign-in or authorization.</li><li>If prompted, sign in with the <strong>Zoom account</strong> you want to link (it does not have to be the same email as AgendlyApp).</li><li>Review the requested permissions and click <strong>«Authorize» / «Allow»</strong>.</li><li>When it succeeds, the pop-up shows a success message and the dashboard shows <strong>«Zoom Active»</strong>. If it does not refresh, reload the dashboard page.</li></ol><p><strong>Prerequisites:</strong></p><ul><li>A valid Zoom account (free or paid).</li><li>A browser that allows <strong>pop-ups</strong> for the AgendlyApp domain.</li><li><strong>HTTPS</strong> (secure site).</li><li>If your organization uses the app while it is still under Zoom Marketplace review, an admin may need to add you as a <strong>test user</strong> in Zoom; if you see «Application not found», see <a href='#zoom-troubleshooting' style='color:#818cf8;'>Troubleshooting</a>.</li></ul><p>If something fails, go to <a href='#zoom-troubleshooting' style='color:#818cf8;'><strong>Troubleshooting Zoom connection</strong></a>.</p>"
+                        },
+                        {
+                            anchor: "zoom-troubleshooting",
+                            q: "Troubleshooting Zoom connection",
+                            a: "<p><strong>Pop-up blocked</strong></p><p>Allow pop-ups for AgendlyApp and click «Connect Zoom» again.</p><p><strong>«Invalid or expired authorization session»</strong></p><p>Close the Zoom window, return to the dashboard, and click «Connect Zoom» again. Do not leave the flow idle for too long.</p><p><strong>«Application not found» on Zoom</strong></p><p>Often happens when the Zoom app is not yet published for everyone: only certain accounts can authorize it. Your admin must add your Zoom email as a test user or complete publication on the Zoom App Marketplace. Until then, use the Zoom account your organization provides.</p><p><strong>Redirect or domain error (www / non-www)</strong></p><p>The site URL must match what is registered in Zoom (including <code>www</code>). Always use the address your administrator gave you.</p><p><strong>Meeting not created or no link</strong></p><p>Check that the badge shows <strong>Zoom Active</strong>, the event type is <strong>Zoom Meeting</strong>, and your plan allows Zoom. If it persists, contact <a href='contacto.html' style='color:#818cf8;'>support</a> with date and time.</p>"
+                        },
+                        {
+                            anchor: "zoom-usage",
+                            q: "Usage: Zoom meetings from AgendlyApp",
+                            a: "<p><strong>Feature: create an event with a Zoom video meeting</strong></p><p><strong>Use case:</strong> You schedule an appointment and want Zoom to create a meeting automatically and provide a shareable link for the client.</p><p><strong>Prerequisites:</strong></p><ul><li>Integration shows <strong>Zoom Active</strong> (see <a href='#zoom-add-app' style='color:#818cf8;'>Adding the integration</a>).</li><li>In the event form, select <strong>«Zoom Meeting»</strong> as the meeting type.</li><li>If the form requires it, enter the <strong>client email</strong> for notifications.</li><li>Your company <strong>plan</strong> must allow Zoom, if applicable.</li></ul><p><strong>What the app does:</strong> when you save the event, AgendlyApp asks Zoom to create the meeting, stores the meeting ID and <strong>join link</strong> on the event, and may include it in reminder emails depending on settings.</p><p><strong>Other actions:</strong> you can edit or delete the event in the calendar as usual; deleting the event in AgendlyApp does not automatically delete the meeting from your Zoom history, but you stop managing it from the agenda.</p>"
+                        },
+                        {
+                            anchor: "zoom-remove-app",
+                            q: "Removing the integration, de-authorizing Zoom, and user data",
+                            a: "<p><strong>1) From AgendlyApp (recommended)</strong></p><p>On the dashboard, when the integration is active, click the <strong>«Zoom Active»</strong> badge and confirm <strong>disconnect</strong>. The app no longer holds valid tokens for your account and revokes access on the Zoom side when applicable.</p><p><strong>2) From your Zoom account</strong></p><p>Sign in at <a href='https://zoom.us' target='_blank' rel='noopener noreferrer' style='color:#818cf8;'>zoom.us</a>. In your profile or account settings, open <strong>connected apps / integrations / installed apps</strong> (exact name depends on account type), find <strong>AgendlyApp</strong> or your organization’s OAuth app, and <strong>revoke access</strong> or uninstall. See Zoom’s own help for managing apps if you cannot find the menu.</p><p><strong>Implications of de-authorization</strong></p><ul><li>You cannot create <strong>new</strong> Zoom meeting events until you connect again.</li><li><strong>OAuth tokens</strong> and Zoom linkage data for your user are <strong>deleted</strong> from AgendlyApp systems, except where law requires retention.</li><li><strong>Existing events</strong> may still show the join link or notes saved at the time; that is <strong>historical data in your AgendlyApp account</strong> and does not mean the integration is still active.</li></ul><p>For privacy questions, see our <a href='politica-de-privacidad.html' style='color:#818cf8;'>Privacy policy</a> or <a href='contacto.html' style='color:#818cf8;'>contact</a>.</p>"
+                        }
+                    ]
+                }
+            ]
+        }
+    };
+
+    /* ========== LOGIC ========== */
+    let currentLang = localStorage.getItem('agendlyLang') || 'es';
+
+    function updateContent() {
+        const lang = translations[currentLang];
+        
+        // Basic Tags
+        document.documentElement.lang = currentLang;
+        document.getElementById('page-title').innerText = lang.title;
+        document.getElementById('meta-desc').content = lang.meta;
+        document.getElementById('langBtn').innerText = currentLang === 'es' ? 'EN' : 'ES';
+        
+        // Navbar & Hero
+        document.getElementById('nav-back-text').innerHTML = lang.navBack;
+        document.getElementById('hero-title').innerHTML = lang.heroTitle;
+        document.getElementById('hero-subtitle').innerText = lang.heroSubtitle;
+        document.getElementById('searchInput').placeholder = lang.searchPlaceholder;
+
+        // Quick Start Cards
+        document.querySelector('[data-key="qs-1-title"]').innerText = lang.qs1Title;
+        document.querySelector('[data-key="qs-1-desc"]').innerText = lang.qs1Desc;
+        document.querySelector('[data-key="qs-2-title"]').innerText = lang.qs2Title;
+        document.querySelector('[data-key="qs-2-desc"]').innerText = lang.qs2Desc;
+        document.querySelector('[data-key="qs-3-title"]').innerText = lang.qs3Title;
+        document.querySelector('[data-key="qs-3-desc"]').innerText = lang.qs3Desc;
+
+        // CTA & Footer
+        document.getElementById('cta-title').innerText = lang.ctaTitle;
+        document.getElementById('cta-desc').innerText = lang.ctaDesc;
+        document.getElementById('cta-btn').innerHTML = lang.ctaBtn;
+        document.getElementById('footer-text').innerHTML = `<p>${lang.footer}</p>`;
+
+        // Render FAQ Categories
+        const faqContainer = document.getElementById('faq-content');
+        faqContainer.innerHTML = ''; // Clear
+
+        lang.categories.forEach(cat => {
+            const catDiv = document.createElement('div');
+            catDiv.className = 'help-category';
+            
+            let html = `
+                <h2 class="help-category-title">
+                    <span class="cat-icon"><i class="fas ${cat.icon}"></i></span>
+                    ${cat.title}
+                </h2>
+            `;
+
+            cat.items.forEach(item => {
+                const idAttr = item.anchor ? ' id="' + item.anchor + '"' : '';
+                html +=
+                    '<div class="faq-item"' + idAttr + '>' +
+                    '<button class="faq-question" onclick="toggleFaq(this)">' +
+                    item.q +
+                    '<i class="fas fa-chevron-down"></i>' +
+                    '</button>' +
+                    '<div class="faq-answer">' +
+                    item.a +
+                    '</div>' +
+                    '</div>';
+            });
+
+            catDiv.innerHTML = html;
+            faqContainer.appendChild(catDiv);
+        });
+
+        openFaqFromHash();
+    }
+
+    function openFaqFromHash() {
+        var h = window.location.hash.replace(/^#/, '');
+        if (!h) {
+            return;
+        }
+        var el = document.getElementById(h);
+        if (el && el.classList.contains('faq-item')) {
+            var btn = el.querySelector('.faq-question');
+            if (btn && !el.classList.contains('open')) {
+                toggleFaq(btn);
+            }
+            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    }
+
+    function switchLanguage() {
+        currentLang = currentLang === 'es' ? 'en' : 'es';
+        localStorage.setItem('agendlyLang', currentLang);
+        updateContent();
+    }
+
+    /* ========== FAQ TOGGLE ========== */
+    function toggleFaq(btn) {
+        var item = btn.parentElement;
+        var wasOpen = item.classList.contains('open');
+        var allItems = document.querySelectorAll('.faq-item');
+        for (var i = 0; i < allItems.length; i++) {
+            allItems[i].classList.remove('open');
+        }
+        if (!wasOpen) {
+            item.classList.add('open');
+        }
+    }
+
+    /* ========== SEARCH FILTER ========== */
+    document.getElementById('searchInput').addEventListener('input', function() {
+        var query = this.value.toLowerCase().trim();
+        var items = document.querySelectorAll('.faq-item');
+        var categories = document.querySelectorAll('.help-category');
+
+        items.forEach(item => {
+            var text = item.textContent.toLowerCase();
+            item.style.display = (query === '' || text.indexOf(query) !== -1) ? '' : 'none';
+        });
+
+        categories.forEach(cat => {
+            var visibleItems = Array.from(cat.querySelectorAll('.faq-item')).some(i => i.style.display !== 'none');
+            cat.style.display = visibleItems ? '' : 'none';
+        });
+    });
+
+    window.addEventListener('hashchange', function() {
+        openFaqFromHash();
+    });
+
+    // Initialize
+    updateContent();
+    </script>
+
+</body>
+</html>

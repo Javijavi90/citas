@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Términos de Uso de AgendlyApp — Sistema Inteligente de Agendamientos. Conoce las condiciones de uso de nuestra plataforma.">
+    <title>Términos de Uso — AgendlyApp</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* ========== RESET & BASE ========== */
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0f172a;
+            color: #cbd5e1;
+            line-height: 1.8;
+            min-height: 100vh;
+        }
+
+        /* ========== HEADER / NAV ========== */
+        .navbar {
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(99, 102, 241, 0.15);
+            padding: 0 20px;
+        }
+        .nav-container {
+            max-width: 1200px; margin: 0 auto;
+            display: flex; align-items: center; justify-content: space-between;
+            height: 64px;
+        }
+        .nav-logo {
+            display: flex; align-items: center; gap: 10px;
+            text-decoration: none; color: #fff; font-family: 'Outfit', sans-serif;
+            font-weight: 700; font-size: 1.3rem;
+        }
+        .nav-logo i {
+            font-size: 1.5rem;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .nav-back {
+            display: inline-flex; align-items: center; gap: 8px;
+            color: #94a3b8; text-decoration: none; font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+        .nav-back:hover { color: #6366f1; }
+
+        /* ========== HERO BANNER ========== */
+        .page-hero {
+            padding: 120px 20px 60px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .page-hero::before {
+            content: '';
+            position: absolute; top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: radial-gradient(circle at 30% 40%, rgba(99, 102, 241, 0.12) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 60%, rgba(139, 92, 246, 0.08) 0%, transparent 50%);
+            animation: heroFloat 20s ease-in-out infinite alternate;
+        }
+        @keyframes heroFloat {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            100% { transform: translate(-2%, 2%) rotate(3deg); }
+        }
+        .page-hero h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 800; color: #fff;
+            position: relative;
+            margin-bottom: 15px;
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #6366f1, #a78bfa, #6366f1);
+            background-size: 200% auto;
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 4s ease infinite;
+        }
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% center; }
+            50% { background-position: 100% center; }
+        }
+        .page-hero .subtitle {
+            font-size: 1.05rem; color: #94a3b8;
+            max-width: 600px; margin: 0 auto;
+            position: relative;
+        }
+        .page-hero .update-date {
+            display: inline-flex; align-items: center; gap: 8px;
+            margin-top: 20px; padding: 8px 18px;
+            background: rgba(99, 102, 241, 0.1);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            border-radius: 50px; font-size: 0.8rem; color: #a5b4fc;
+            position: relative;
+        }
+
+        /* ========== CONTENT ========== */
+        .content-wrapper {
+            max-width: 860px; margin: 0 auto;
+            padding: 0 20px 80px;
+        }
+        .legal-section {
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid rgba(99, 102, 241, 0.1);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+            transition: border-color 0.3s, transform 0.3s;
+        }
+        .legal-section:hover {
+            border-color: rgba(99, 102, 241, 0.25);
+            transform: translateY(-2px);
+        }
+        .legal-section h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.4rem; font-weight: 700;
+            color: #e2e8f0; margin-bottom: 20px;
+            display: flex; align-items: center; gap: 12px;
+        }
+        .legal-section h2 .section-icon {
+            width: 38px; height: 38px;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(139, 92, 246, 0.2));
+            border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1rem; color: #a5b4fc;
+        }
+        .legal-section h3 {
+            font-size: 1.05rem; color: #c4b5fd;
+            margin: 25px 0 10px; font-weight: 600;
+        }
+        .legal-section p {
+            margin-bottom: 14px; color: #94a3b8; font-size: 0.95rem;
+        }
+        .legal-section ul, .legal-section ol {
+            padding: 0; margin-bottom: 14px;
+        }
+        .legal-section ul { list-style: none; }
+        .legal-section ol { list-style: none; counter-reset: legal-list; }
+        .legal-section ul li, .legal-section ol li {
+            position: relative; padding-left: 26px;
+            margin-bottom: 10px; color: #94a3b8; font-size: 0.95rem;
+        }
+        .legal-section ul li::before {
+            content: '';
+            position: absolute; left: 0; top: 8px;
+            width: 8px; height: 8px;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            border-radius: 50%;
+        }
+        .legal-section ol li { counter-increment: legal-list; }
+        .legal-section ol li::before {
+            content: counter(legal-list, lower-alpha) ")";
+            position: absolute; left: 0; top: 0;
+            font-weight: 600; color: #6366f1; font-size: 0.9rem;
+        }
+        .legal-section a {
+            color: #818cf8;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .legal-section a:hover { color: #a5b4fc; }
+
+        .highlight-box {
+            background: rgba(99, 102, 241, 0.08);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            border-radius: 14px; padding: 20px 25px;
+            margin: 20px 0;
+        }
+        .highlight-box p {
+            color: #a5b4fc; margin-bottom: 0;
+        }
+        .highlight-box i { color: #818cf8; margin-right: 6px; }
+
+        /* ========== TABLE OF CONTENTS ========== */
+        .toc {
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid rgba(99, 102, 241, 0.15);
+            border-radius: 20px; padding: 30px 35px;
+            margin-bottom: 40px;
+        }
+        .toc h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.1rem; color: #e2e8f0;
+            margin-bottom: 15px;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .toc ol {
+            list-style: none; counter-reset: toc-counter; padding: 0;
+        }
+        .toc ol li {
+            counter-increment: toc-counter;
+            margin-bottom: 8px;
+        }
+        .toc ol li a {
+            color: #818cf8; text-decoration: none; font-size: 0.92rem;
+            display: flex; align-items: center; gap: 10px;
+            padding: 6px 10px; border-radius: 8px;
+            transition: background 0.3s, color 0.3s;
+        }
+        .toc ol li a::before {
+            content: counter(toc-counter, decimal-leading-zero);
+            font-weight: 700; font-size: 0.8rem; color: #6366f1;
+            min-width: 28px;
+        }
+        .toc ol li a:hover {
+            background: rgba(99, 102, 241, 0.08);
+            color: #a5b4fc;
+        }
+
+        /* ========== FOOTER ========== */
+        .footer {
+            border-top: 1px solid rgba(99, 102, 241, 0.1);
+            padding: 30px 20px;
+            text-align: center;
+            color: #475569; font-size: 0.85rem;
+        }
+        .footer a { color: #818cf8; text-decoration: none; }
+        .footer a:hover { color: #a5b4fc; }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 768px) {
+            .legal-section { padding: 25px 20px; }
+            .toc { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <i class="fas fa-calendar-check"></i>
+                <span>AgendlyApp</span>
+            </a>
+            <a href="index.html" class="nav-back">
+                <i class="fas fa-arrow-left"></i> Volver al inicio
+            </a>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="page-hero">
+        <h1><i class="fas fa-file-contract"></i> Términos de <span class="gradient-text">Uso</span></h1>
+        <p class="subtitle">Estos Términos de Uso regulan el acceso y uso de la plataforma AgendlyApp. Al utilizar nuestro servicio, aceptas estas condiciones.</p>
+        <div class="update-date">
+            <i class="fas fa-clock"></i> Última actualización: 15 de abril de 2026
+        </div>
+    </section>
+
+    <!-- CONTENT -->
+    <div class="content-wrapper">
+
+        <!-- TABLE OF CONTENTS -->
+        <div class="toc">
+            <h3><i class="fas fa-list-ul"></i> Contenido</h3>
+            <ol>
+                <li><a href="#t1">Aceptación de los Términos</a></li>
+                <li><a href="#t2">Descripción del Servicio</a></li>
+                <li><a href="#t3">Registro y Cuentas</a></li>
+                <li><a href="#t4">Roles y Permisos</a></li>
+                <li><a href="#t5">Uso Aceptable</a></li>
+                <li><a href="#t6">Conductas Prohibidas</a></li>
+                <li><a href="#t7">Integraciones con Terceros</a></li>
+                <li><a href="#t8">Propiedad Intelectual</a></li>
+                <li><a href="#t9">Disponibilidad del Servicio</a></li>
+                <li><a href="#t10">Limitación de Responsabilidad</a></li>
+                <li><a href="#t11">Suspensión y Terminación</a></li>
+                <li><a href="#t12">Modificaciones a los Términos</a></li>
+                <li><a href="#t13">Ley Aplicable</a></li>
+                <li><a href="#t14">Contacto</a></li>
+            </ol>
+        </div>
+
+        <!-- 1 -->
+        <div class="legal-section" id="t1">
+            <h2><span class="section-icon"><i class="fas fa-handshake"></i></span> 1. Aceptación de los Términos</h2>
+            <p>Al acceder, registrarte o utilizar la plataforma AgendlyApp (en adelante, "el Servicio"), declaras que has leído, entendido y aceptado todos estos Términos de Uso en su totalidad. Si no estás de acuerdo con alguna de estas condiciones, debes abstenerte de usar el Servicio.</p>
+            <p>Estos Términos constituyen un acuerdo legal vinculante entre tú (o la empresa que representas) y AgendlyApp.</p>
+        </div>
+
+        <!-- 2 -->
+        <div class="legal-section" id="t2">
+            <h2><span class="section-icon"><i class="fas fa-calendar-check"></i></span> 2. Descripción del Servicio</h2>
+            <p>AgendlyApp es una plataforma web de gestión de agendamientos diseñada para empresas. El Servicio incluye, entre otras, las siguientes funcionalidades:</p>
+            <ul>
+                <li><strong>Calendario interactivo:</strong> creación, edición, visualización y eliminación de eventos y citas en un calendario compartido.</li>
+                <li><strong>Gestión multi-usuario:</strong> creación de múltiples usuarios con roles diferenciados (Administrador y Estándar) dentro de una misma empresa.</li>
+                <li><strong>Gestión de sucursales:</strong> creación y administración de sucursales, con asignación de usuarios a cada una.</li>
+                <li><strong>Notificaciones automáticas:</strong> envío de recordatorios por correo electrónico y WhatsApp (vía integración con GoHighLevel) según la configuración de cada evento.</li>
+                <li><strong>Integración con Zoom:</strong> creación automática de reuniones de Zoom vinculadas a eventos del calendario.</li>
+                <li><strong>Verificación por correo:</strong> proceso de registro con verificación de correo electrónico mediante código numérico.</li>
+            </ul>
+        </div>
+
+        <!-- 3 -->
+        <div class="legal-section" id="t3">
+            <h2><span class="section-icon"><i class="fas fa-user-plus"></i></span> 3. Registro y Cuentas</h2>
+            <h3>3.1. Registro de empresa</h3>
+            <p>Para utilizar AgendlyApp, debes registrar una cuenta empresarial proporcionando información veraz y completa: nombre de empresa, RIF, dirección, correo electrónico, nombre de usuario y contraseña. El primer usuario creado durante el registro tendrá rol de Administrador.</p>
+
+            <h3>3.2. Verificación de correo</h3>
+            <p>El registro requiere la verificación del correo electrónico mediante un código de 6 dígitos enviado a la dirección proporcionada. Este código tiene un tiempo de validez limitado.</p>
+
+            <h3>3.3. Seguridad de la cuenta</h3>
+            <p>Eres responsable de:</p>
+            <ul>
+                <li>Mantener la confidencialidad de tu nombre de usuario y contraseña.</li>
+                <li>Todas las actividades que ocurran bajo tu cuenta.</li>
+                <li>Notificarnos inmediatamente sobre cualquier uso no autorizado de tu cuenta.</li>
+                <li>Usar contraseñas robustas de al menos 8 caracteres.</li>
+            </ul>
+
+            <div class="highlight-box">
+                <p><i class="fas fa-exclamation-triangle"></i> <strong>Importante:</strong> AgendlyApp no se hace responsable por daños derivados del acceso no autorizado a tu cuenta por negligencia en el resguardo de tus credenciales.</p>
+            </div>
+        </div>
+
+        <!-- 4 -->
+        <div class="legal-section" id="t4">
+            <h2><span class="section-icon"><i class="fas fa-user-shield"></i></span> 4. Roles y Permisos</h2>
+            <p>AgendlyApp opera con dos niveles de acceso:</p>
+
+            <h3>4.1. Administrador</h3>
+            <ul>
+                <li>Acceso completo a todas las funcionalidades del sistema.</li>
+                <li>Creación, edición y eliminación de usuarios.</li>
+                <li>Creación y gestión de sucursales.</li>
+                <li>Edición de la información de la empresa.</li>
+                <li>Gestión de integraciones (Zoom).</li>
+                <li>Creación, edición y eliminación de eventos.</li>
+            </ul>
+
+            <h3>4.2. Estándar</h3>
+            <ul>
+                <li>Visualización del calendario compartido.</li>
+                <li>Creación de eventos.</li>
+                <li>Edición y eliminación de sus propios eventos.</li>
+                <li>Acceso limitado a las funciones de administración.</li>
+            </ul>
+
+            <p>El administrador de la empresa es responsable de asignar los roles adecuados a cada usuario según sus funciones.</p>
+        </div>
+
+        <!-- 5 -->
+        <div class="legal-section" id="t5">
+            <h2><span class="section-icon"><i class="fas fa-check-circle"></i></span> 5. Uso Aceptable</h2>
+            <p>Te comprometes a utilizar AgendlyApp de manera legítima y de acuerdo con estos Términos. El uso aceptable incluye:</p>
+            <ul>
+                <li>Gestionar agendamientos, citas y reuniones de tu empresa.</li>
+                <li>Crear y administrar usuarios autorizados de tu organización.</li>
+                <li>Configurar notificaciones y recordatorios para tus eventos.</li>
+                <li>Conectar integraciones autorizadas (Zoom, WhatsApp vía GoHighLevel).</li>
+                <li>Administrar sucursales y asignar usuarios a ellas.</li>
+            </ul>
+        </div>
+
+        <!-- 6 -->
+        <div class="legal-section" id="t6">
+            <h2><span class="section-icon"><i class="fas fa-ban"></i></span> 6. Conductas Prohibidas</h2>
+            <p>Queda expresamente prohibido:</p>
+            <ul>
+                <li>Intentar acceder a cuentas, datos o áreas del sistema que no te pertenecen.</li>
+                <li>Usar el Servicio para enviar spam, contenido malicioso o comunicaciones no solicitadas.</li>
+                <li>Realizar ingeniería inversa, descompilar o intentar extraer el código fuente de la plataforma.</li>
+                <li>Utilizar bots, scrapers o herramientas automatizadas no autorizadas para interactuar con el Servicio.</li>
+                <li>Sobrecargar intencionalmente los servidores o la infraestructura del sistema.</li>
+                <li>Proporcionar información falsa durante el registro o la gestión de la cuenta.</li>
+                <li>Compartir tus credenciales de acceso con personas no autorizadas.</li>
+                <li>Usar el Servicio para actividades ilegales o que infrinjan los derechos de terceros.</li>
+                <li>Manipular o intentar eludir los mecanismos de seguridad, autenticación o control de acceso.</li>
+            </ul>
+        </div>
+
+        <!-- 7 -->
+        <div class="legal-section" id="t7">
+            <h2><span class="section-icon"><i class="fas fa-plug"></i></span> 7. Integraciones con Terceros</h2>
+
+            <h3>7.1. Zoom</h3>
+            <p>AgendlyApp permite conectar tu cuenta de Zoom para generar automáticamente enlaces de reunión al crear eventos de tipo "Zoom Meeting". Al conectar Zoom:</p>
+            <ul>
+                <li>Autorizas a AgendlyApp a crear reuniones en tu nombre a través de la API de Zoom.</li>
+                <li>El uso de Zoom está sujeto a los <a href="https://zoom.us/terms" target="_blank" rel="noopener">Términos de Servicio de Zoom</a>.</li>
+                <li>Puedes desconectar Zoom en cualquier momento desde el panel de control.</li>
+            </ul>
+
+            <h3>7.2. GoHighLevel (WhatsApp)</h3>
+            <p>Las notificaciones por WhatsApp se procesan a través de GoHighLevel. Al configurar recordatorios por WhatsApp:</p>
+            <ul>
+                <li>Aceptas que el número de teléfono del destinatario y el contenido del recordatorio serán compartidos con GoHighLevel para su envío.</li>
+                <li>El uso de este servicio está sujeto a los términos y condiciones de GoHighLevel.</li>
+            </ul>
+
+            <h3>7.3. Responsabilidad</h3>
+            <p>AgendlyApp no es responsable por interrupciones, fallos o cambios en los servicios de terceros (Zoom o GoHighLevel). La disponibilidad de estas integraciones depende de los proveedores correspondientes.</p>
+        </div>
+
+        <!-- 8 -->
+        <div class="legal-section" id="t8">
+            <h2><span class="section-icon"><i class="fas fa-copyright"></i></span> 8. Propiedad Intelectual</h2>
+            <p>Todos los derechos de propiedad intelectual sobre la plataforma AgendlyApp, incluyendo pero no limitándose a:</p>
+            <ul>
+                <li>Código fuente, diseño visual y arquitectura del sistema.</li>
+                <li>Marca, logotipo, nombre comercial "AgendlyApp" y elementos gráficos.</li>
+                <li>Documentación, textos y contenidos originales de la plataforma.</li>
+            </ul>
+            <p>Son propiedad exclusiva de AgendlyApp y están protegidos por las leyes de propiedad intelectual aplicables. No se otorga ningún derecho de propiedad intelectual al usuario más allá del derecho limitado de uso del Servicio conforme a estos Términos.</p>
+            <p>Los datos y contenido que tú generes dentro de la plataforma (eventos, información de empresa, etc.) siguen siendo de tu propiedad.</p>
+        </div>
+
+        <!-- 9 -->
+        <div class="legal-section" id="t9">
+            <h2><span class="section-icon"><i class="fas fa-server"></i></span> 9. Disponibilidad del Servicio</h2>
+            <p>AgendlyApp se esfuerza por mantener el Servicio operativo y disponible las 24 horas del día, los 7 días de la semana. Sin embargo:</p>
+            <ul>
+                <li>No garantizamos una disponibilidad ininterrumpida del Servicio.</li>
+                <li>Podemos realizar mantenimientos programados que requieran interrupciones temporales, notificando con antelación razonable cuando sea posible.</li>
+                <li>Eventos de fuerza mayor, fallos de infraestructura del proveedor de hosting o ataques cibernéticos pueden causar interrupciones no previstas.</li>
+            </ul>
+        </div>
+
+        <!-- 10 -->
+        <div class="legal-section" id="t10">
+            <h2><span class="section-icon"><i class="fas fa-balance-scale"></i></span> 10. Limitación de Responsabilidad</h2>
+            <p>En la máxima medida permitida por la ley aplicable:</p>
+            <ul>
+                <li>AgendlyApp se proporciona "tal cual" y "según disponibilidad", sin garantías de ningún tipo, expresas o implícitas.</li>
+                <li>No seremos responsables por daños indirectos, incidentales, especiales, consecuentes o punitivos derivados del uso o imposibilidad de uso del Servicio.</li>
+                <li>No asumimos responsabilidad por pérdidas derivadas de la falta de envío de notificaciones por fallos en servicios de terceros (correo electrónico, WhatsApp o Zoom).</li>
+                <li>No somos responsables por la información inexacta o desactualizada que los usuarios introduzcan en el sistema.</li>
+            </ul>
+
+            <div class="highlight-box">
+                <p><i class="fas fa-info-circle"></i> <strong>Nota:</strong> La responsabilidad total acumulada de AgendlyApp frente al usuario, por cualquier causa, no excederá el monto total pagado por el usuario en los 12 meses anteriores al evento que dio origen a la reclamación.</p>
+            </div>
+        </div>
+
+        <!-- 11 -->
+        <div class="legal-section" id="t11">
+            <h2><span class="section-icon"><i class="fas fa-power-off"></i></span> 11. Suspensión y Terminación</h2>
+            <h3>11.1. Por parte de AgendlyApp</h3>
+            <p>Nos reservamos el derecho de suspender o terminar tu acceso al Servicio, sin previo aviso, si:</p>
+            <ul>
+                <li>Incumples alguno de estos Términos de Uso.</li>
+                <li>Realizas actividades que comprometan la seguridad o estabilidad del sistema.</li>
+                <li>Utilizas el Servicio para fines ilegales o fraudulentos.</li>
+                <li>Tu cuenta permanece inactiva por un período prolongado (más de 12 meses).</li>
+            </ul>
+
+            <h3>11.2. Por parte del usuario</h3>
+            <p>Puedes solicitar la cancelación de tu cuenta en cualquier momento contactándonos a través de los canales indicados en la sección de Contacto. Tras la cancelación:</p>
+            <ul>
+                <li>Tus datos serán eliminados según lo establecido en nuestra <a href="politica-de-privacidad.html">Política de Privacidad</a>.</li>
+                <li>Las integraciones activas (Zoom) serán desconectadas automáticamente.</li>
+                <li>La eliminación es irreversible.</li>
+            </ul>
+        </div>
+
+        <!-- 12 -->
+        <div class="legal-section" id="t12">
+            <h2><span class="section-icon"><i class="fas fa-edit"></i></span> 12. Modificaciones a los Términos</h2>
+            <p>AgendlyApp se reserva el derecho de modificar estos Términos de Uso en cualquier momento. Cuando realicemos cambios:</p>
+            <ul>
+                <li>Actualizaremos la fecha de "Última actualización" en la parte superior de este documento.</li>
+                <li>Notificaremos a los usuarios registrados cuando los cambios sean sustanciales.</li>
+                <li>El uso continuado del Servicio tras la publicación de los nuevos Términos constituye la aceptación de los mismos.</li>
+            </ul>
+            <p>Te recomendamos revisar estos Términos periódicamente para mantenerte informado de cualquier actualización.</p>
+        </div>
+
+        <!-- 13 -->
+        <div class="legal-section" id="t13">
+            <h2><span class="section-icon"><i class="fas fa-gavel"></i></span> 13. Ley Aplicable</h2>
+            <p>Estos Términos de Uso se rigen e interpretan de acuerdo con las leyes de la República Bolivariana de Venezuela. Cualquier controversia derivada de estos Términos será sometida a la jurisdicción de los tribunales competentes de la ciudad de Caracas, Venezuela.</p>
+            <p>Si alguna disposición de estos Términos resulta inválida o inaplicable, las disposiciones restantes continuarán en pleno vigor y efecto.</p>
+        </div>
+
+        <!-- 14 -->
+        <div class="legal-section" id="t14">
+            <h2><span class="section-icon"><i class="fas fa-envelope"></i></span> 14. Contacto</h2>
+            <p>Si tienes preguntas o inquietudes sobre estos Términos de Uso, puedes contactarnos a través de:</p>
+            <ul>
+                <li><strong>Correo electrónico:</strong> soporte@bddcomando.net</li>
+                <li><strong>Desde la plataforma:</strong> accede a tu panel de control y dirígete a la sección de soporte.</li>
+            </ul>
+            <p>Nos comprometemos a atender tus consultas en un plazo máximo de 10 días hábiles.</p>
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>&copy; 2026 AgendlyApp. Todos los derechos reservados. | <a href="politica-de-privacidad.html">Política de Privacidad</a> | <a href="index.html">Inicio</a></p>
+    </footer>
+
+</body>
+</html>

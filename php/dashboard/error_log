@@ -1,0 +1,6 @@
+[22-Apr-2026 14:14:37 America/Santiago] Agenda DELETE error: SQLSTATE[HY000]: General error: 2006 Server has gone away
+[04-May-2026 13:33:51 America/Santiago] Admin Master list error: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'e.creado_por' in 'ON'
+[04-May-2026 13:33:53 America/Santiago] Admin Master list error: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'e.creado_por' in 'ON'
+[10-May-2026 13:55:26 America/Santiago] Instant email error: SQLSTATE[HY000]: General error: 2006 Server has gone away
+[10-May-2026 13:55:26 America/Santiago] Instant WhatsApp error: SQLSTATE[HY000]: General error: 2006 Server has gone away
+[10-May-2026 13:55:26 America/Santiago] Agenda CREATE error: SQLSTATE[HY000]: General error: 2006 Server has gone away

@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Política de Privacidad de AgendlyApp — Sistema Inteligente de Agendamientos. Conoce cómo protegemos tu información.">
+    <title>Política de Privacidad — AgendlyApp</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* ========== RESET & BASE ========== */
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0f172a;
+            color: #cbd5e1;
+            line-height: 1.8;
+            min-height: 100vh;
+        }
+
+        /* ========== HEADER / NAV ========== */
+        .navbar {
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(99, 102, 241, 0.15);
+            padding: 0 20px;
+        }
+        .nav-container {
+            max-width: 1200px; margin: 0 auto;
+            display: flex; align-items: center; justify-content: space-between;
+            height: 64px;
+        }
+        .nav-logo {
+            display: flex; align-items: center; gap: 10px;
+            text-decoration: none; color: #fff; font-family: 'Outfit', sans-serif;
+            font-weight: 700; font-size: 1.3rem;
+        }
+        .nav-logo i {
+            font-size: 1.5rem;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .nav-back {
+            display: inline-flex; align-items: center; gap: 8px;
+            color: #94a3b8; text-decoration: none; font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+        .nav-back:hover { color: #6366f1; }
+
+        /* ========== HERO BANNER ========== */
+        .page-hero {
+            padding: 120px 20px 60px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .page-hero::before {
+            content: '';
+            position: absolute; top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: radial-gradient(circle at 30% 40%, rgba(99, 102, 241, 0.12) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 60%, rgba(139, 92, 246, 0.08) 0%, transparent 50%);
+            animation: heroFloat 20s ease-in-out infinite alternate;
+        }
+        @keyframes heroFloat {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            100% { transform: translate(-2%, 2%) rotate(3deg); }
+        }
+        .page-hero h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 800; color: #fff;
+            position: relative;
+            margin-bottom: 15px;
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #6366f1, #a78bfa, #6366f1);
+            background-size: 200% auto;
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 4s ease infinite;
+        }
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% center; }
+            50% { background-position: 100% center; }
+        }
+        .page-hero .subtitle {
+            font-size: 1.05rem; color: #94a3b8;
+            max-width: 600px; margin: 0 auto;
+            position: relative;
+        }
+        .page-hero .update-date {
+            display: inline-flex; align-items: center; gap: 8px;
+            margin-top: 20px; padding: 8px 18px;
+            background: rgba(99, 102, 241, 0.1);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            border-radius: 50px; font-size: 0.8rem; color: #a5b4fc;
+            position: relative;
+        }
+
+        /* ========== CONTENT ========== */
+        .content-wrapper {
+            max-width: 860px; margin: 0 auto;
+            padding: 0 20px 80px;
+        }
+        .legal-section {
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid rgba(99, 102, 241, 0.1);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+            transition: border-color 0.3s, transform 0.3s;
+        }
+        .legal-section:hover {
+            border-color: rgba(99, 102, 241, 0.25);
+            transform: translateY(-2px);
+        }
+        .legal-section h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.4rem; font-weight: 700;
+            color: #e2e8f0; margin-bottom: 20px;
+            display: flex; align-items: center; gap: 12px;
+        }
+        .legal-section h2 .section-icon {
+            width: 38px; height: 38px;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(139, 92, 246, 0.2));
+            border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1rem; color: #a5b4fc;
+        }
+        .legal-section h3 {
+            font-size: 1.05rem; color: #c4b5fd;
+            margin: 25px 0 10px; font-weight: 600;
+        }
+        .legal-section p {
+            margin-bottom: 14px; color: #94a3b8; font-size: 0.95rem;
+        }
+        .legal-section ul {
+            list-style: none; padding: 0; margin-bottom: 14px;
+        }
+        .legal-section ul li {
+            position: relative; padding-left: 26px;
+            margin-bottom: 10px; color: #94a3b8; font-size: 0.95rem;
+        }
+        .legal-section ul li::before {
+            content: '';
+            position: absolute; left: 0; top: 8px;
+            width: 8px; height: 8px;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            border-radius: 50%;
+        }
+        .legal-section a {
+            color: #818cf8;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .legal-section a:hover { color: #a5b4fc; }
+
+        /* ========== TABLE OF CONTENTS ========== */
+        .toc {
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid rgba(99, 102, 241, 0.15);
+            border-radius: 20px; padding: 30px 35px;
+            margin-bottom: 40px;
+        }
+        .toc h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.1rem; color: #e2e8f0;
+            margin-bottom: 15px;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .toc ol {
+            list-style: none; counter-reset: toc-counter; padding: 0;
+        }
+        .toc ol li {
+            counter-increment: toc-counter;
+            margin-bottom: 8px;
+        }
+        .toc ol li a {
+            color: #818cf8; text-decoration: none; font-size: 0.92rem;
+            display: flex; align-items: center; gap: 10px;
+            padding: 6px 10px; border-radius: 8px;
+            transition: background 0.3s, color 0.3s;
+        }
+        .toc ol li a::before {
+            content: counter(toc-counter, decimal-leading-zero);
+            font-weight: 700; font-size: 0.8rem; color: #6366f1;
+            min-width: 28px;
+        }
+        .toc ol li a:hover {
+            background: rgba(99, 102, 241, 0.08);
+            color: #a5b4fc;
+        }
+
+        /* ========== FOOTER ========== */
+        .footer {
+            border-top: 1px solid rgba(99, 102, 241, 0.1);
+            padding: 30px 20px;
+            text-align: center;
+            color: #475569; font-size: 0.85rem;
+        }
+        .footer a { color: #818cf8; text-decoration: none; }
+        .footer a:hover { color: #a5b4fc; }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 768px) {
+            .legal-section { padding: 25px 20px; }
+            .toc { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <i class="fas fa-calendar-check"></i>
+                <span>AgendlyApp</span>
+            </a>
+            <a href="index.html" class="nav-back">
+                <i class="fas fa-arrow-left"></i> Volver al inicio
+            </a>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="page-hero">
+        <h1><i class="fas fa-shield-alt"></i> Política de <span class="gradient-text">Privacidad</span></h1>
+        <p class="subtitle">En AgendlyApp nos comprometemos a proteger tu información personal. Aquí explicamos cómo recopilamos, usamos y resguardamos tus datos.</p>
+        <div class="update-date">
+            <i class="fas fa-clock"></i> Última actualización: 15 de abril de 2026
+        </div>
+    </section>
+
+    <!-- CONTENT -->
+    <div class="content-wrapper">
+
+        <!-- TABLE OF CONTENTS -->
+        <div class="toc">
+            <h3><i class="fas fa-list-ul"></i> Contenido</h3>
+            <ol>
+                <li><a href="#sec1">Información que Recopilamos</a></li>
+                <li><a href="#sec2">Cómo Usamos tu Información</a></li>
+                <li><a href="#sec3">Integraciones con Terceros</a></li>
+                <li><a href="#sec4">Almacenamiento y Seguridad</a></li>
+                <li><a href="#sec5">Cookies y Sesiones</a></li>
+                <li><a href="#sec6">Comunicaciones y Notificaciones</a></li>
+                <li><a href="#sec7">Derechos del Usuario</a></li>
+                <li><a href="#sec8">Retención de Datos</a></li>
+                <li><a href="#sec9">Menores de Edad</a></li>
+                <li><a href="#sec10">Cambios a esta Política</a></li>
+                <li><a href="#sec11">Contacto</a></li>
+            </ol>
+        </div>
+
+        <!-- 1 -->
+        <div class="legal-section" id="sec1">
+            <h2><span class="section-icon"><i class="fas fa-database"></i></span> 1. Información que Recopilamos</h2>
+            <h3>1.1. Datos proporcionados por el usuario</h3>
+            <p>Al registrarte y usar AgendlyApp, recopilamos la siguiente información que tú proporcionas directamente:</p>
+            <ul>
+                <li><strong>Datos de la empresa:</strong> nombre de la empresa, RIF, dirección fiscal y correo electrónico corporativo.</li>
+                <li><strong>Datos del usuario:</strong> nombre, apellido, nombre de usuario, contraseña (almacenada de forma encriptada), correo electrónico y número de teléfono.</li>
+                <li><strong>Datos de sucursales:</strong> nombre de la sucursal, dirección, responsable y número de contacto.</li>
+                <li><strong>Datos de eventos:</strong> nombre del evento, fecha, hora, descripción, tipo de reunión (presencial o Zoom), correos electrónicos de participantes y configuración de notificaciones.</li>
+            </ul>
+            <h3>1.2. Datos recopilados automáticamente</h3>
+            <ul>
+                <li><strong>Datos de sesión:</strong> identificador de sesión, hora de inicio y duración de la sesión.</li>
+                <li><strong>Datos de uso:</strong> acciones realizadas dentro del sistema (creación, edición y eliminación de eventos).</li>
+            </ul>
+        </div>
+
+        <!-- 2 -->
+        <div class="legal-section" id="sec2">
+            <h2><span class="section-icon"><i class="fas fa-cogs"></i></span> 2. Cómo Usamos tu Información</h2>
+            <p>Utilizamos la información recopilada para los siguientes propósitos:</p>
+            <ul>
+                <li><strong>Gestión de cuenta:</strong> crear y mantener tu cuenta empresarial, autenticar usuarios y gestionar roles y permisos (Administrador y Estándar).</li>
+                <li><strong>Funcionamiento del servicio:</strong> permitir la creación, edición, visualización y eliminación de eventos en el calendario compartido.</li>
+                <li><strong>Notificaciones:</strong> enviar recordatorios de eventos por correo electrónico y/o WhatsApp según la configuración que establezcas.</li>
+                <li><strong>Reuniones por Zoom:</strong> crear y gestionar reuniones de Zoom cuando el usuario conecta su cuenta y selecciona ese tipo de reunión.</li>
+                <li><strong>Gestión de sucursales:</strong> administrar las sucursales de tu empresa y la asignación de usuarios a cada una.</li>
+                <li><strong>Seguridad:</strong> proteger las cuentas mediante verificación por correo electrónico, gestión de sesiones y contraseñas encriptadas.</li>
+                <li><strong>Mejora del servicio:</strong> analizar patrones de uso para mejorar la experiencia y funcionalidad de la plataforma.</li>
+            </ul>
+        </div>
+
+        <!-- 3 -->
+        <div class="legal-section" id="sec3">
+            <h2><span class="section-icon"><i class="fas fa-plug"></i></span> 3. Integraciones con Terceros</h2>
+            <p>AgendlyApp se integra con los siguientes servicios de terceros para ofrecer funcionalidades extendidas:</p>
+
+            <h3>3.1. Zoom</h3>
+            <p>Si decides conectar tu cuenta de Zoom, AgendlyApp utilizará la API de Zoom (mediante autenticación OAuth 2.0) para crear reuniones automáticamente al agendar un evento de tipo "Zoom Meeting". Almacenamos el token de acceso de Zoom de forma segura, asociado a tu cuenta de usuario. Puedes desconectar Zoom en cualquier momento desde el panel de control.</p>
+
+            <h3>3.2. GoHighLevel (WhatsApp)</h3>
+            <p>Para enviar notificaciones por WhatsApp, AgendlyApp se integra con GoHighLevel. Compartimos con este servicio únicamente el número de teléfono del destinatario y el contenido del recordatorio. GoHighLevel cuenta con su propia política de privacidad que te recomendamos consultar.</p>
+
+            <h3>3.3. Correo Electrónico (SMTP)</h3>
+            <p>Las notificaciones por correo electrónico se envían a través de un servidor SMTP configurado por AgendlyApp. Los datos compartidos se limitan a la dirección de correo del destinatario y el contenido del recordatorio del evento.</p>
+
+            <p>No vendemos, alquilamos ni compartimos tu información personal con terceros con fines de marketing o publicidad.</p>
+        </div>
+
+        <!-- 4 -->
+        <div class="legal-section" id="sec4">
+            <h2><span class="section-icon"><i class="fas fa-lock"></i></span> 4. Almacenamiento y Seguridad</h2>
+            <p>Implementamos medidas de seguridad técnicas y organizativas para proteger tu información:</p>
+            <ul>
+                <li><strong>Encriptación de contraseñas:</strong> todas las contraseñas se almacenan mediante hash seguro (bcrypt), nunca en texto plano.</li>
+                <li><strong>Aislamiento de datos:</strong> cada empresa opera en un espacio de datos aislado. Los usuarios de una empresa no pueden acceder a los datos de otra.</li>
+                <li><strong>Conexiones seguras:</strong> las conexiones a la base de datos se realizan mediante PDO con consultas preparadas para prevenir inyecciones SQL.</li>
+                <li><strong>Gestión de sesiones:</strong> las sesiones tienen un tiempo de vida límite configurable y se invalidan por inactividad.</li>
+                <li><strong>Tokens OAuth:</strong> los tokens de integración (como Zoom) se almacenan de forma segura y se renuevan automáticamente.</li>
+            </ul>
+            <p>A pesar de nuestros esfuerzos, ningún sistema es 100% invulnerable. Si detectas una vulnerabilidad de seguridad, te pedimos que nos contactes de inmediato.</p>
+        </div>
+
+        <!-- 5 -->
+        <div class="legal-section" id="sec5">
+            <h2><span class="section-icon"><i class="fas fa-cookie-bite"></i></span> 5. Cookies y Sesiones</h2>
+            <p>AgendlyApp utiliza <strong>cookies de sesión</strong> estrictamente necesarias para el funcionamiento del sistema. Estas cookies:</p>
+            <ul>
+                <li>Permiten mantener tu sesión activa mientras usas la plataforma.</li>
+                <li>Se eliminan automáticamente al cerrar sesión o cuando expira el tiempo de inactividad.</li>
+                <li>No rastrean tu actividad fuera de AgendlyApp.</li>
+                <li>No se utilizan con fines publicitarios ni de análisis de terceros.</li>
+            </ul>
+            <p>No utilizamos cookies de seguimiento, marketing ni analítica de terceros.</p>
+        </div>
+
+        <!-- 6 -->
+        <div class="legal-section" id="sec6">
+            <h2><span class="section-icon"><i class="fas fa-bell"></i></span> 6. Comunicaciones y Notificaciones</h2>
+            <p>AgendlyApp envía las siguientes comunicaciones:</p>
+            <ul>
+                <li><strong>Correo de verificación:</strong> al registrar una cuenta, enviamos un código de verificación al correo proporcionado.</li>
+                <li><strong>Recordatorios de eventos:</strong> notificaciones por correo electrónico y/o WhatsApp configuradas por el usuario al crear un evento.</li>
+            </ul>
+            <p>Todas las notificaciones de eventos son configuradas y controladas por el usuario. Puedes ajustar las horas y minutos de anticipación, así como la frecuencia de repetición de cada recordatorio.</p>
+        </div>
+
+        <!-- 7 -->
+        <div class="legal-section" id="sec7">
+            <h2><span class="section-icon"><i class="fas fa-user-shield"></i></span> 7. Derechos del Usuario</h2>
+            <p>Como usuario de AgendlyApp, tienes los siguientes derechos sobre tu información personal:</p>
+            <ul>
+                <li><strong>Acceso:</strong> puedes consultar los datos almacenados en tu perfil en cualquier momento desde el panel de control.</li>
+                <li><strong>Rectificación:</strong> el administrador de la empresa puede actualizar los datos de la empresa, usuarios y sucursales en cualquier momento.</li>
+                <li><strong>Eliminación:</strong> puedes solicitar la eliminación de tu cuenta y todos los datos asociados contactándonos directamente.</li>
+                <li><strong>Desconexión de integraciones:</strong> puedes desconectar Zoom u otras integraciones en cualquier momento, lo que eliminará los tokens asociados.</li>
+                <li><strong>Portabilidad:</strong> puedes solicitar una copia de tus datos en un formato legible.</li>
+            </ul>
+            <p>Para ejercer cualquiera de estos derechos, puedes contactarnos a través de los canales indicados en la sección de Contacto.</p>
+        </div>
+
+        <!-- 8 -->
+        <div class="legal-section" id="sec8">
+            <h2><span class="section-icon"><i class="fas fa-archive"></i></span> 8. Retención de Datos</h2>
+            <p>Conservamos tus datos personales mientras tu cuenta esté activa y sea necesario para prestarte el servicio. Si decides cancelar tu cuenta:</p>
+            <ul>
+                <li>Los datos de tu empresa, usuarios, sucursales y eventos serán eliminados de nuestros servidores en un plazo máximo de 30 días calendario.</li>
+                <li>Los tokens de integración con terceros (Zoom) se revocan y eliminan de forma inmediata.</li>
+                <li>Algunos datos pueden conservarse por período adicional si es requerido por obligaciones legales aplicables.</li>
+            </ul>
+        </div>
+
+        <!-- 9 -->
+        <div class="legal-section" id="sec9">
+            <h2><span class="section-icon"><i class="fas fa-child"></i></span> 9. Menores de Edad</h2>
+            <p>AgendlyApp es un servicio diseñado para uso empresarial y profesional. No recopilamos intencionalmente información de menores de 18 años. Si descubrimos que hemos recopilado datos de un menor sin el consentimiento de su representante legal, procederemos a eliminar dicha información de inmediato.</p>
+        </div>
+
+        <!-- 10 -->
+        <div class="legal-section" id="sec10">
+            <h2><span class="section-icon"><i class="fas fa-sync-alt"></i></span> 10. Cambios a esta Política</h2>
+            <p>Nos reservamos el derecho de actualizar esta Política de Privacidad en cualquier momento. Cuando realicemos cambios significativos:</p>
+            <ul>
+                <li>Actualizaremos la fecha de "Última actualización" al inicio de este documento.</li>
+                <li>Notificaremos a los usuarios registrados por correo electrónico cuando los cambios sean sustanciales.</li>
+                <li>El uso continuado de la plataforma tras la publicación de cambios constituye la aceptación de la política actualizada.</li>
+            </ul>
+        </div>
+
+        <!-- 11 -->
+        <div class="legal-section" id="sec11">
+            <h2><span class="section-icon"><i class="fas fa-envelope"></i></span> 11. Contacto</h2>
+            <p>Si tienes preguntas, inquietudes o deseas ejercer tus derechos en relación con esta Política de Privacidad, puedes contactarnos a través de:</p>
+            <ul>
+                <li><strong>Correo electrónico:</strong> <a href="mailto:soporte@bddcomando.net">soporte@bddcomando.net</a></li>
+                <li><strong>Desde la plataforma:</strong> accede a la página de <a href="contacto.html">Contacto</a> y envíanos tu consulta.</li>
+            </ul>
+            <p>Nos comprometemos a responder tu solicitud en un plazo máximo de 10 días hábiles.</p>
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>&copy; 2026 AgendlyApp. Todos los derechos reservados. | <a href="terminos-de-uso.html">Términos de Uso</a> | <a href="index.html">Inicio</a></p>
+    </footer>
+
+</body>
+</html>

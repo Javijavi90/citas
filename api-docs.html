@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Documentación de la API de AgendlyApp. Endpoints, autenticación, ejemplos de uso y referencia técnica para integraciones.">
+    <title>API Docs — AgendlyApp</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* ========== RESET & BASE ========== */
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0f172a;
+            color: #cbd5e1;
+            line-height: 1.8;
+            min-height: 100vh;
+        }
+
+        /* ========== HEADER / NAV ========== */
+        .navbar {
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(99, 102, 241, 0.15);
+            padding: 0 20px;
+        }
+        .nav-container {
+            max-width: 1200px; margin: 0 auto;
+            display: flex; align-items: center; justify-content: space-between;
+            height: 64px;
+        }
+        .nav-logo {
+            display: flex; align-items: center; gap: 10px;
+            text-decoration: none; color: #fff; font-family: 'Outfit', sans-serif;
+            font-weight: 700; font-size: 1.3rem;
+        }
+        .nav-logo i {
+            font-size: 1.5rem;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .nav-back {
+            display: inline-flex; align-items: center; gap: 8px;
+            color: #94a3b8; text-decoration: none; font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+        .nav-back:hover { color: #6366f1; }
+
+        /* ========== HERO BANNER ========== */
+        .page-hero {
+            padding: 120px 20px 60px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .page-hero::before {
+            content: '';
+            position: absolute; top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: radial-gradient(circle at 30% 40%, rgba(99, 102, 241, 0.12) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 60%, rgba(139, 92, 246, 0.08) 0%, transparent 50%);
+            animation: heroFloat 20s ease-in-out infinite alternate;
+        }
+        @keyframes heroFloat {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            100% { transform: translate(-2%, 2%) rotate(3deg); }
+        }
+        .page-hero h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 800; color: #fff;
+            position: relative;
+            margin-bottom: 15px;
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #6366f1, #a78bfa, #6366f1);
+            background-size: 200% auto;
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 4s ease infinite;
+        }
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% center; }
+            50% { background-position: 100% center; }
+        }
+        .page-hero .subtitle {
+            font-size: 1.05rem; color: #94a3b8;
+            max-width: 650px; margin: 0 auto;
+            position: relative;
+        }
+        .page-hero .version-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            margin-top: 20px; padding: 8px 18px;
+            background: rgba(99, 102, 241, 0.1);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            border-radius: 50px; font-size: 0.8rem; color: #a5b4fc;
+            position: relative;
+        }
+
+        /* ========== CONTENT ========== */
+        .content-wrapper {
+            max-width: 900px; margin: 0 auto;
+            padding: 0 20px 80px;
+        }
+
+        /* ========== TABLE OF CONTENTS ========== */
+        .toc {
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid rgba(99, 102, 241, 0.15);
+            border-radius: 20px; padding: 30px 35px;
+            margin-bottom: 40px;
+        }
+        .toc h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.1rem; color: #e2e8f0;
+            margin-bottom: 15px;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .toc ol {
+            list-style: none; counter-reset: toc-counter; padding: 0;
+        }
+        .toc ol li {
+            counter-increment: toc-counter;
+            margin-bottom: 8px;
+        }
+        .toc ol li a {
+            color: #818cf8; text-decoration: none; font-size: 0.92rem;
+            display: flex; align-items: center; gap: 10px;
+            padding: 6px 10px; border-radius: 8px;
+            transition: background 0.3s, color 0.3s;
+        }
+        .toc ol li a::before {
+            content: counter(toc-counter, decimal-leading-zero);
+            font-weight: 700; font-size: 0.8rem; color: #6366f1;
+            min-width: 28px;
+        }
+        .toc ol li a:hover {
+            background: rgba(99, 102, 241, 0.08);
+            color: #a5b4fc;
+        }
+
+        /* ========== API SECTIONS ========== */
+        .api-section {
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid rgba(99, 102, 241, 0.1);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+            transition: border-color 0.3s;
+        }
+        .api-section:hover {
+            border-color: rgba(99, 102, 241, 0.25);
+        }
+        .api-section h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.4rem; font-weight: 700;
+            color: #e2e8f0; margin-bottom: 20px;
+            display: flex; align-items: center; gap: 12px;
+        }
+        .api-section h2 .section-icon {
+            width: 38px; height: 38px;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(139, 92, 246, 0.2));
+            border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1rem; color: #a5b4fc;
+        }
+        .api-section h3 {
+            font-size: 1.05rem; color: #c4b5fd;
+            margin: 25px 0 10px; font-weight: 600;
+        }
+        .api-section p {
+            margin-bottom: 14px; color: #94a3b8; font-size: 0.95rem;
+        }
+        .api-section ul {
+            list-style: none; padding: 0; margin-bottom: 14px;
+        }
+        .api-section ul li {
+            position: relative; padding-left: 26px;
+            margin-bottom: 10px; color: #94a3b8; font-size: 0.95rem;
+        }
+        .api-section ul li::before {
+            content: '';
+            position: absolute; left: 0; top: 8px;
+            width: 8px; height: 8px;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            border-radius: 50%;
+        }
+        .api-section a {
+            color: #818cf8; text-decoration: none; transition: color 0.3s;
+        }
+        .api-section a:hover { color: #a5b4fc; }
+
+        /* ========== CODE BLOCKS ========== */
+        .code-block {
+            background: #1a1f35;
+            border: 1px solid rgba(99, 102, 241, 0.15);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 14px 0 18px;
+            overflow-x: auto;
+            position: relative;
+        }
+        .code-block pre {
+            font-family: 'JetBrains Mono', 'Consolas', monospace;
+            font-size: 0.82rem;
+            color: #e2e8f0;
+            line-height: 1.7;
+            white-space: pre;
+            margin: 0;
+        }
+        .code-block .code-label {
+            position: absolute;
+            top: 8px; right: 12px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: #6366f1;
+            background: rgba(99, 102, 241, 0.1);
+            padding: 3px 10px;
+            border-radius: 6px;
+            text-transform: uppercase;
+        }
+
+        /* ========== METHOD BADGES ========== */
+        .method-badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 6px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            font-family: 'JetBrains Mono', monospace;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .method-get { background: rgba(56, 217, 169, 0.15); color: #38d9a9; }
+        .method-post { background: rgba(99, 102, 241, 0.15); color: #818cf8; }
+        .method-put { background: rgba(251, 191, 36, 0.15); color: #fbbf24; }
+        .method-delete { background: rgba(239, 68, 68, 0.15); color: #f87171; }
+
+        /* ========== ENDPOINT TABLE ========== */
+        .endpoint-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 14px 0 18px;
+            font-size: 0.88rem;
+        }
+        .endpoint-table th {
+            text-align: left;
+            padding: 12px 16px;
+            background: rgba(99, 102, 241, 0.08);
+            color: #c4b5fd;
+            font-weight: 600;
+            font-size: 0.82rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border-bottom: 1px solid rgba(99, 102, 241, 0.15);
+        }
+        .endpoint-table td {
+            padding: 12px 16px;
+            border-bottom: 1px solid rgba(99, 102, 241, 0.06);
+            color: #94a3b8;
+            vertical-align: top;
+        }
+        .endpoint-table tr:hover td {
+            background: rgba(99, 102, 241, 0.04);
+        }
+        .endpoint-table code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.82rem;
+            color: #e2e8f0;
+            background: rgba(99, 102, 241, 0.08);
+            padding: 2px 7px;
+            border-radius: 4px;
+        }
+
+        /* ========== PARAM TABLE ========== */
+        .param-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 10px 0 18px;
+            font-size: 0.85rem;
+        }
+        .param-table th {
+            text-align: left;
+            padding: 10px 14px;
+            background: rgba(99, 102, 241, 0.06);
+            color: #c4b5fd;
+            font-weight: 600;
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            border-bottom: 1px solid rgba(99, 102, 241, 0.12);
+        }
+        .param-table td {
+            padding: 10px 14px;
+            border-bottom: 1px solid rgba(99, 102, 241, 0.06);
+            color: #94a3b8;
+        }
+        .param-table code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            color: #a5b4fc;
+        }
+        .required-badge {
+            font-size: 0.68rem;
+            background: rgba(239, 68, 68, 0.12);
+            color: #f87171;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            margin-left: 6px;
+        }
+        .optional-badge {
+            font-size: 0.68rem;
+            background: rgba(99, 102, 241, 0.1);
+            color: #818cf8;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            margin-left: 6px;
+        }
+
+        /* ========== STATUS CODES ========== */
+        .status-code {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 600;
+            font-size: 0.82rem;
+        }
+        .status-200 { color: #38d9a9; }
+        .status-400 { color: #fbbf24; }
+        .status-401 { color: #f87171; }
+        .status-403 { color: #f87171; }
+        .status-500 { color: #f87171; }
+
+        /* ========== FOOTER ========== */
+        .footer {
+            border-top: 1px solid rgba(99, 102, 241, 0.1);
+            padding: 30px 20px;
+            text-align: center;
+            color: #475569; font-size: 0.85rem;
+        }
+        .footer a { color: #818cf8; text-decoration: none; }
+        .footer a:hover { color: #a5b4fc; }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 768px) {
+            .api-section { padding: 25px 20px; }
+            .toc { padding: 20px; }
+            .code-block { padding: 14px; }
+            .endpoint-table, .param-table { font-size: 0.78rem; }
+            .endpoint-table th, .endpoint-table td,
+            .param-table th, .param-table td { padding: 8px 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <i class="fas fa-calendar-check"></i>
+                <span>AgendlyApp</span>
+            </a>
+            <a href="index.html" class="nav-back">
+                <i class="fas fa-arrow-left"></i> Volver al inicio
+            </a>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="page-hero">
+        <h1><i class="fas fa-code"></i> API <span class="gradient-text">Docs</span></h1>
+        <p class="subtitle">Referencia técnica completa de la API interna de AgendlyApp. Endpoints, autenticación, parámetros y respuestas de cada módulo del sistema.</p>
+        <div class="version-badge">
+            <i class="fas fa-tag"></i> API v1.0 &mdash; Base URL: <code style="color:#a5b4fc;background:none;padding:0;">/php/</code>
+        </div>
+    </section>
+
+    <!-- CONTENT -->
+    <div class="content-wrapper">
+
+        <!-- TABLE OF CONTENTS -->
+        <div class="toc">
+            <h3><i class="fas fa-list-ul"></i> Contenido</h3>
+            <ol>
+                <li><a href="#sec1">Descripción General</a></li>
+                <li><a href="#sec2">Autenticación y Sesiones</a></li>
+                <li><a href="#sec3">Endpoints de Autenticación</a></li>
+                <li><a href="#sec4">Endpoints de Eventos</a></li>
+                <li><a href="#sec5">Endpoints de Administración</a></li>
+                <li><a href="#sec6">Integraciones</a></li>
+                <li><a href="#sec7">Respuestas Estándar</a></li>
+                <li><a href="#sec8">Códigos de Estado HTTP</a></li>
+                <li><a href="#sec9">Límites y Buenas Prácticas</a></li>
+            </ol>
+        </div>
+
+        <!-- 1: DESCRIPCIÓN GENERAL -->
+        <div class="api-section" id="sec1">
+            <h2><span class="section-icon"><i class="fas fa-info-circle"></i></span> 1. Descripción General</h2>
+            <p>La API de AgendlyApp es una API REST interna que permite la comunicación entre el frontend (JavaScript) y el backend (PHP 5.6). Todas las peticiones se realizan vía AJAX con formato <code>application/x-www-form-urlencoded</code> o <code>application/json</code>.</p>
+            <h3>Características principales</h3>
+            <ul>
+                <li><strong>Base URL:</strong> Relativa al dominio de la instalación: <code>/php/</code></li>
+                <li><strong>Formato de respuesta:</strong> JSON (<code>Content-Type: application/json; charset=utf-8</code>)</li>
+                <li><strong>Autenticación:</strong> Basada en sesiones PHP (cookie de sesión)</li>
+                <li><strong>Compatibilidad:</strong> PHP 5.6+ con MySQL (PDO)</li>
+                <li><strong>Codificación:</strong> UTF-8 en todas las comunicaciones</li>
+            </ul>
+        </div>
+
+        <!-- 2: AUTENTICACIÓN -->
+        <div class="api-section" id="sec2">
+            <h2><span class="section-icon"><i class="fas fa-key"></i></span> 2. Autenticación y Sesiones</h2>
+            <p>AgendlyApp utiliza autenticación basada en sesiones de PHP. Al iniciar sesión correctamente, el servidor establece una cookie de sesión que se enviará automáticamente en las siguientes peticiones.</p>
+            <h3>Flujo de autenticación</h3>
+            <ul>
+                <li>El usuario envía sus credenciales al endpoint de login.</li>
+                <li>El servidor verifica las credenciales contra la base de datos (bcrypt).</li>
+                <li>Si son válidas, se crea una sesión con los datos del usuario y su empresa.</li>
+                <li>Todas las peticiones posteriores se autentican usando la cookie de sesión.</li>
+                <li>La sesión expira tras <strong>8 horas</strong> o por inactividad.</li>
+            </ul>
+            <h3>Header requerido para AJAX</h3>
+            <div class="code-block">
+                <span class="code-label">JavaScript</span>
+<pre>xhr.setRequestHeader('X-Requested-With', 'XMLHttpRequest');</pre>
+            </div>
+            <p>Este header permite al backend distinguir entre peticiones AJAX y navegación normal, respondiendo con JSON (401) en lugar de redirecciones HTML cuando la sesión expira.</p>
+        </div>
+
+        <!-- 3: ENDPOINTS AUTH -->
+        <div class="api-section" id="sec3">
+            <h2><span class="section-icon"><i class="fas fa-sign-in-alt"></i></span> 3. Endpoints de Autenticación</h2>
+
+            <h3>3.1. Login</h3>
+            <table class="endpoint-table">
+                <tr><th>Método</th><th>Endpoint</th><th>Descripción</th></tr>
+                <tr>
+                    <td><span class="method-badge method-post">POST</span></td>
+                    <td><code>/php/auth/login.php</code></td>
+                    <td>Iniciar sesión con usuario/correo y contraseña</td>
+                </tr>
+            </table>
+            <p><strong>Parámetros:</strong></p>
+            <table class="param-table">
+                <tr><th>Campo</th><th>Tipo</th><th>Descripción</th></tr>
+                <tr><td><code>usuario</code><span class="required-badge">requerido</span></td><td>string</td><td>Nombre de usuario o correo electrónico</td></tr>
+                <tr><td><code>clave</code><span class="required-badge">requerido</span></td><td>string</td><td>Contraseña del usuario</td></tr>
+            </table>
+            <div class="code-block">
+                <span class="code-label">Respuesta 200</span>
+<pre>{
+    "success": true,
+    "message": "Login exitoso",
+    "redirect": "dashboard.php"
+}</pre>
+            </div>
+
+            <h3>3.2. Registro de Empresa</h3>
+            <table class="endpoint-table">
+                <tr><th>Método</th><th>Endpoint</th><th>Descripción</th></tr>
+                <tr>
+                    <td><span class="method-badge method-post">POST</span></td>
+                    <td><code>/php/auth/register.php</code></td>
+                    <td>Registrar nueva empresa con usuario administrador</td>
+                </tr>
+            </table>
+            <p><strong>Parámetros:</strong></p>
+            <table class="param-table">
+                <tr><th>Campo</th><th>Tipo</th><th>Descripción</th></tr>
+                <tr><td><code>nombre_empresa</code><span class="required-badge">requerido</span></td><td>string</td><td>Nombre de la empresa</td></tr>
+                <tr><td><code>rif</code><span class="required-badge">requerido</span></td><td>string</td><td>RIF de la empresa</td></tr>
+                <tr><td><code>direccion</code><span class="required-badge">requerido</span></td><td>string</td><td>Dirección fiscal</td></tr>
+                <tr><td><code>correo</code><span class="required-badge">requerido</span></td><td>email</td><td>Correo electrónico corporativo</td></tr>
+                <tr><td><code>nombre_usuario</code><span class="required-badge">requerido</span></td><td>string</td><td>Nombre de usuario del administrador</td></tr>
+                <tr><td><code>clave</code><span class="required-badge">requerido</span></td><td>string</td><td>Contraseña (mínimo 8 caracteres)</td></tr>
+            </table>
+
+            <h3>3.3. Verificar Código</h3>
+            <table class="endpoint-table">
+                <tr><th>Método</th><th>Endpoint</th><th>Descripción</th></tr>
+                <tr>
+                    <td><span class="method-badge method-post">POST</span></td>
+                    <td><code>/php/auth/verify_code.php</code></td>
+                    <td>Verificar código enviado por correo</td>
+                </tr>
+            </table>
+            <table class="param-table">
+                <tr><th>Campo</th><th>Tipo</th><th>Descripción</th></tr>
+                <tr><td><code>correo</code><span class="required-badge">requerido</span></td><td>email</td><td>Correo al que se envió el código</td></tr>
+                <tr><td><code>codigo</code><span class="required-badge">requerido</span></td><td>string</td><td>Código de 6 dígitos</td></tr>
+            </table>
+
+            <h3>3.4. Logout</h3>
+            <table class="endpoint-table">
+                <tr><th>Método</th><th>Endpoint</th><th>Descripción</th></tr>
+                <tr>
+                    <td><span class="method-badge method-get">GET</span></td>
+                    <td><code>/php/auth/logout.php</code></td>
+                    <td>Cerrar sesión y destruir cookie</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- 4: ENDPOINTS EVENTOS -->
+        <div class="api-section" id="sec4">
+            <h2><span class="section-icon"><i class="fas fa-calendar-plus"></i></span> 4. Endpoints de Eventos</h2>
+            <p>Todos los endpoints de eventos requieren sesión activa.</p>
+
+            <h3>4.1. Listar Eventos</h3>
+            <table class="endpoint-table">
+                <tr><th>Método</th><th>Endpoint</th><th>Descripción</th></tr>
+                <tr>
+                    <td><span class="method-badge method-get">GET</span></td>
+                    <td><code>/php/dashboard/agenda.php?action=get_events</code></td>
+                    <td>Obtener todos los eventos de la empresa</td>
+                </tr>
+            </table>
+            <table class="param-table">
+                <tr><th>Campo</th><th>Tipo</th><th>Descripción</th></tr>
+                <tr><td><code>month</code><span class="optional-badge">opcional</span></td><td>int</td><td>Mes a consultar (1-12)</td></tr>
+                <tr><td><code>year</code><span class="optional-badge">opcional</span></td><td>int</td><td>Año a consultar</td></tr>
+            </table>
+
+            <h3>4.2. Crear Evento</h3>
+            <table class="endpoint-table">
+                <tr><th>Método</th><th>Endpoint</th><th>Descripción</th></tr>
+                <tr>
+                    <td><span class="method-badge method-post">POST</span></td>
+                    <td><code>/php/dashboard/agenda.php?action=create_event</code></td>
+                    <td>Crear nuevo evento en el calendario</td>
+                </tr>
+            </table>
+            <table class="param-table">
+                <tr><th>Campo</th><th>Tipo</th><th>Descripción</th></tr>
+                <tr><td><code>nombre</code><span class="required-badge">requerido</span></td><td>string</td><td>Nombre del evento</td></tr>
+                <tr><td><code>fecha</code><span class="required-badge">requerido</span></td><td>date</td><td>Fecha del evento (YYYY-MM-DD)</td></tr>
+                <tr><td><code>hora</code><span class="required-badge">requerido</span></td><td>time</td><td>Hora del evento (HH:MM)</td></tr>
+                <tr><td><code>descripcion</code><span class="optional-badge">opcional</span></td><td>string</td><td>Descripción del evento</td></tr>
+                <tr><td><code>tipo_reunion</code><span class="optional-badge">opcional</span></td><td>string</td><td><code>presencial</code> o <code>zoom</code></td></tr>
+                <tr><td><code>correo_cliente</code><span class="optional-badge">opcional</span></td><td>string</td><td>Correos de participantes (separados por coma)</td></tr>
+                <tr><td><code>notif_horas</code><span class="optional-badge">opcional</span></td><td>int</td><td>Horas de anticipación para notificación</td></tr>
+                <tr><td><code>notif_minutos</code><span class="optional-badge">opcional</span></td><td>int</td><td>Minutos de anticipación para notificación</td></tr>
+                <tr><td><code>notif_repetir</code><span class="optional-badge">opcional</span></td><td>int</td><td>Frecuencia de repetición (minutos, 0 = no repetir)</td></tr>
+            </table>
+            <div class="code-block">
+                <span class="code-label">Respuesta 200</span>
+<pre>{
+    "success": true,
+    "message": "Evento creado exitosamente",
+    "event_id": 42
+}</pre>
+            </div>
+
+            <h3>4.3. Eliminar Evento</h3>
+            <table class="endpoint-table">
+                <tr><th>Método</th><th>Endpoint</th><th>Descripción</th></tr>
+                <tr>
+                    <td><span class="method-badge method-post">POST</span></td>
+                    <td><code>/php/dashboard/agenda.php?action=delete_event</code></td>
+                    <td>Eliminar un evento existente</td>
+                </tr>
+            </table>
+            <table class="param-table">
+                <tr><th>Campo</th><th>Tipo</th><th>Descripción</th></tr>
+                <tr><td><code>event_id</code><span class="required-badge">requerido</span></td><td>int</td><td>ID del evento a eliminar</td></tr>
+            </table>
+        </div>
+
+        <!-- 5: ENDPOINTS ADMIN -->
+        <div class="api-section" id="sec5">
+            <h2><span class="section-icon"><i class="fas fa-user-cog"></i></span> 5. Endpoints de Administración</h2>
+            <p>Todos requieren sesión activa con rol <strong>Administrador</strong>.</p>
+
+            <table class="endpoint-table">
+                <tr><th>Método</th><th>Endpoint</th><th>Descripción</th></tr>
+                <tr>
+                    <td><span class="method-badge method-post">POST</span></td>
+                    <td><code>/php/dashboard/crear_usuario.php</code></td>
+                    <td>Crear nuevo usuario de la empresa</td>
+                </tr>
+                <tr>
+                    <td><span class="method-badge method-post">POST</span></td>
+                    <td><code>/php/dashboard/admin.php?action=update_user</code></td>
+                    <td>Modificar datos de un usuario</td>
+                </tr>
+                <tr>
+                    <td><span class="method-badge method-post">POST</span></td>
+                    <td><code>/php/dashboard/admin.php?action=create_branch</code></td>
+                    <td>Crear nueva sucursal</td>
+                </tr>
+                <tr>
+                    <td><span class="method-badge method-post">POST</span></td>
+                    <td><code>/php/dashboard/admin.php?action=update_branch</code></td>
+                    <td>Modificar datos de una sucursal</td>
+                </tr>
+                <tr>
+                    <td><span class="method-badge method-get">GET</span></td>
+                    <td><code>/php/dashboard/admin.php?action=get_users</code></td>
+                    <td>Listar usuarios de la empresa</td>
+                </tr>
+                <tr>
+                    <td><span class="method-badge method-get">GET</span></td>
+                    <td><code>/php/dashboard/admin.php?action=get_branches</code></td>
+                    <td>Listar sucursales de la empresa</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- 6: INTEGRACIONES -->
+        <div class="api-section" id="sec6">
+            <h2><span class="section-icon"><i class="fas fa-plug"></i></span> 6. Integraciones</h2>
+
+            <h3>6.1. Zoom (OAuth 2.0)</h3>
+            <table class="endpoint-table">
+                <tr><th>Método</th><th>Endpoint</th><th>Descripción</th></tr>
+                <tr>
+                    <td><span class="method-badge method-get">GET</span></td>
+                    <td><code>/php/integrations/zoom_auth.php</code></td>
+                    <td>Iniciar flujo OAuth para conectar Zoom</td>
+                </tr>
+                <tr>
+                    <td><span class="method-badge method-get">GET</span></td>
+                    <td><code>/php/integrations/zoom_callback.php</code></td>
+                    <td>Callback de Zoom tras autorización</td>
+                </tr>
+                <tr>
+                    <td><span class="method-badge method-post">POST</span></td>
+                    <td><code>/php/integrations/zoom.php?action=create_meeting</code></td>
+                    <td>Crear reunión de Zoom (interno)</td>
+                </tr>
+            </table>
+            <p>La integración con Zoom permite que cada usuario conecte su propia cuenta de forma independiente. El token de acceso se almacena de forma segura asociado al <code>user_id</code> en la base de datos.</p>
+
+            <h3>6.2. GoHighLevel (WhatsApp)</h3>
+            <table class="endpoint-table">
+                <tr><th>Método</th><th>Endpoint</th><th>Descripción</th></tr>
+                <tr>
+                    <td><span class="method-badge method-post">POST</span></td>
+                    <td><code>/php/integrations/gohighlevel.php</code></td>
+                    <td>Enviar notificación por WhatsApp</td>
+                </tr>
+            </table>
+            <p>Las notificaciones se envían automáticamente vía el sistema de cron o al momento de creación del evento según la configuración de recordatorios.</p>
+
+            <h3>6.3. Notificaciones por Email</h3>
+            <table class="endpoint-table">
+                <tr><th>Método</th><th>Endpoint</th><th>Descripción</th></tr>
+                <tr>
+                    <td><span class="method-badge method-post">POST</span></td>
+                    <td><code>/php/notifications/send_reminder.php</code></td>
+                    <td>Enviar recordatorio por correo electrónico</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- 7: RESPUESTAS ESTÁNDAR -->
+        <div class="api-section" id="sec7">
+            <h2><span class="section-icon"><i class="fas fa-exchange-alt"></i></span> 7. Respuestas Estándar</h2>
+            <p>Todas las respuestas de la API siguen el mismo formato JSON:</p>
+
+            <h3>Respuesta exitosa</h3>
+            <div class="code-block">
+                <span class="code-label">JSON</span>
+<pre>{
+    "success": true,
+    "message": "Operación realizada correctamente",
+    "data": { ... }
+}</pre>
+            </div>
+
+            <h3>Respuesta con error</h3>
+            <div class="code-block">
+                <span class="code-label">JSON</span>
+<pre>{
+    "success": false,
+    "message": "Descripción del error"
+}</pre>
+            </div>
+
+            <h3>Sesión expirada (AJAX)</h3>
+            <div class="code-block">
+                <span class="code-label">401</span>
+<pre>{
+    "success": false,
+    "message": "session_expired"
+}</pre>
+            </div>
+        </div>
+
+        <!-- 8: CÓDIGOS HTTP -->
+        <div class="api-section" id="sec8">
+            <h2><span class="section-icon"><i class="fas fa-hashtag"></i></span> 8. Códigos de Estado HTTP</h2>
+            <table class="endpoint-table">
+                <tr><th>Código</th><th>Significado</th><th>Uso</th></tr>
+                <tr>
+                    <td><span class="status-code status-200">200</span></td>
+                    <td>OK</td>
+                    <td>Petición procesada correctamente (ver campo <code>success</code>)</td>
+                </tr>
+                <tr>
+                    <td><span class="status-code status-400">400</span></td>
+                    <td>Bad Request</td>
+                    <td>Parámetros inválidos o faltantes</td>
+                </tr>
+                <tr>
+                    <td><span class="status-code status-401">401</span></td>
+                    <td>Unauthorized</td>
+                    <td>Sesión expirada o no autenticado</td>
+                </tr>
+                <tr>
+                    <td><span class="status-code status-403">403</span></td>
+                    <td>Forbidden</td>
+                    <td>Sin permisos (ej: usuario estándar accediendo a admin)</td>
+                </tr>
+                <tr>
+                    <td><span class="status-code status-500">500</span></td>
+                    <td>Server Error</td>
+                    <td>Error interno del servidor</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- 9: LÍMITES -->
+        <div class="api-section" id="sec9">
+            <h2><span class="section-icon"><i class="fas fa-shield-alt"></i></span> 9. Límites y Buenas Prácticas</h2>
+            <ul>
+                <li><strong>Sanitización:</strong> Todos los inputs se sanitizan con <code>htmlspecialchars()</code> y <code>trim()</code> del lado del servidor.</li>
+                <li><strong>Consultas preparadas:</strong> Se usa PDO con sentencias preparadas para todas las operaciones de base de datos.</li>
+                <li><strong>Aislamiento multi-tenant:</strong> Todas las consultas filtran por <code>empresa_id</code> de la sesión activa; un usuario nunca puede acceder a datos de otra empresa.</li>
+                <li><strong>Contraseñas:</strong> Almacenadas con <code>password_hash()</code> (bcrypt). Nunca se transmiten ni almacenan en texto plano.</li>
+                <li><strong>Tokens OAuth:</strong> Los tokens de Zoom se almacenan encriptados y se refrescan automáticamente antes de su expiración.</li>
+                <li><strong>Rate Limiting:</strong> Se recomienda no realizar más de 60 peticiones por minuto por usuario.</li>
+                <li><strong>Fechas:</strong> Usa formato ISO 8601 (<code>YYYY-MM-DD</code>) para fechas y <code>HH:MM</code> para horas.</li>
+            </ul>
+            <p>Para consultas técnicas adicionales o reportes de vulnerabilidades, contacta a nuestro equipo en <a href="contacto.html">soporte@bddcomando.net</a>.</p>
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>&copy; 2026 AgendlyApp. Todos los derechos reservados. | <a href="terminos-de-uso.html">Términos de Uso</a> | <a href="politica-de-privacidad.html">Privacidad</a> | <a href="index.html">Inicio</a></p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Contacto — AgendlyApp. Envíanos tus dudas, sugerencias o reportes. Nuestro equipo de soporte está listo para ayudarte.">
+    <title>Contacto — AgendlyApp</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* ========== RESET & BASE ========== */
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0f172a;
+            color: #cbd5e1;
+            line-height: 1.8;
+            min-height: 100vh;
+        }
+
+        /* ========== HEADER / NAV ========== */
+        .navbar {
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(99, 102, 241, 0.15);
+            padding: 0 20px;
+        }
+        .nav-container {
+            max-width: 1200px; margin: 0 auto;
+            display: flex; align-items: center; justify-content: space-between;
+            height: 64px;
+        }
+        .nav-logo {
+            display: flex; align-items: center; gap: 10px;
+            text-decoration: none; color: #fff; font-family: 'Outfit', sans-serif;
+            font-weight: 700; font-size: 1.3rem;
+        }
+        .nav-logo i {
+            font-size: 1.5rem;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .nav-back {
+            display: inline-flex; align-items: center; gap: 8px;
+            color: #94a3b8; text-decoration: none; font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+        .nav-back:hover { color: #6366f1; }
+
+        /* ========== HERO BANNER ========== */
+        .page-hero {
+            padding: 120px 20px 60px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .page-hero::before {
+            content: '';
+            position: absolute; top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: radial-gradient(circle at 30% 40%, rgba(99, 102, 241, 0.12) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 60%, rgba(139, 92, 246, 0.08) 0%, transparent 50%);
+            animation: heroFloat 20s ease-in-out infinite alternate;
+        }
+        @keyframes heroFloat {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            100% { transform: translate(-2%, 2%) rotate(3deg); }
+        }
+        .page-hero h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 800; color: #fff;
+            position: relative;
+            margin-bottom: 15px;
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #6366f1, #a78bfa, #6366f1);
+            background-size: 200% auto;
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 4s ease infinite;
+        }
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% center; }
+            50% { background-position: 100% center; }
+        }
+        .page-hero .subtitle {
+            font-size: 1.05rem; color: #94a3b8;
+            max-width: 600px; margin: 0 auto;
+            position: relative;
+        }
+
+        /* ========== CONTACT FORM ========== */
+        .content-wrapper {
+            max-width: 640px; margin: 0 auto;
+            padding: 0 20px 80px;
+        }
+        .contact-card {
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid rgba(99, 102, 241, 0.1);
+            border-radius: 20px;
+            padding: 40px;
+            backdrop-filter: blur(10px);
+            transition: border-color 0.3s;
+        }
+        .contact-card:hover {
+            border-color: rgba(99, 102, 241, 0.25);
+        }
+        .contact-card h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.3rem; font-weight: 700;
+            color: #e2e8f0; margin-bottom: 24px;
+            display: flex; align-items: center; gap: 12px;
+        }
+        .contact-card h2 .section-icon {
+            width: 38px; height: 38px;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(139, 92, 246, 0.2));
+            border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1rem; color: #a5b4fc;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            font-size: 0.88rem; font-weight: 600;
+            color: #c4b5fd;
+            margin-bottom: 8px;
+        }
+        .form-group label i {
+            margin-right: 6px;
+        }
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 16px;
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            border-radius: 12px;
+            color: #e2e8f0;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            transition: border-color 0.3s, box-shadow 0.3s;
+            outline: none;
+        }
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: #6366f1;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+        }
+        .form-group input[readonly] {
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
+        .form-group textarea {
+            min-height: 140px;
+            resize: vertical;
+            line-height: 1.6;
+        }
+        .btn-submit {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: #fff;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(99, 102, 241, 0.3);
+        }
+        .btn-submit:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* ========== TOAST / MESSAGE (fuera del form; !important evita que quede oculto) ========== */
+        .contact-card .form-message {
+            display: none;
+            margin: 0 0 20px 0;
+            padding: 14px 18px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+        .contact-card .form-message.success {
+            display: block !important;
+            background: rgba(56, 217, 169, 0.15);
+            border: 1px solid rgba(56, 217, 169, 0.45);
+            color: #6ee7b7;
+        }
+        .contact-card .form-message.error {
+            display: block !important;
+            background: rgba(239, 68, 68, 0.15);
+            border: 1px solid rgba(239, 68, 68, 0.45);
+            color: #fca5a5;
+        }
+
+        /* ========== INFO CARDS ========== */
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 30px;
+        }
+        .info-item {
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid rgba(99, 102, 241, 0.1);
+            border-radius: 14px;
+            padding: 20px;
+            text-align: center;
+            transition: border-color 0.3s, transform 0.3s;
+        }
+        .info-item:hover {
+            border-color: rgba(99, 102, 241, 0.25);
+            transform: translateY(-2px);
+        }
+        .info-item i {
+            font-size: 1.4rem;
+            color: #a5b4fc;
+            margin-bottom: 10px;
+            display: block;
+        }
+        .info-item strong {
+            display: block;
+            color: #e2e8f0;
+            font-size: 0.9rem;
+            margin-bottom: 4px;
+        }
+        .info-item span {
+            font-size: 0.82rem;
+            color: #94a3b8;
+        }
+        .info-item a {
+            color: #818cf8;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .info-item a:hover { color: #a5b4fc; }
+
+        /* ========== FOOTER ========== */
+        .footer {
+            border-top: 1px solid rgba(99, 102, 241, 0.1);
+            padding: 30px 20px;
+            text-align: center;
+            color: #475569; font-size: 0.85rem;
+        }
+        .footer a { color: #818cf8; text-decoration: none; }
+        .footer a:hover { color: #a5b4fc; }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 768px) {
+            .contact-card { padding: 25px 20px; }
+            .info-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <i class="fas fa-calendar-check"></i>
+                <span>AgendlyApp</span>
+            </a>
+            <a href="index.html" class="nav-back">
+                <i class="fas fa-arrow-left"></i> Volver al inicio
+            </a>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="page-hero">
+        <h1><i class="fas fa-envelope"></i> <span class="gradient-text">Contacto</span></h1>
+        <p class="subtitle">¿Tienes dudas, sugerencias o necesitas ayuda? Nuestro equipo de soporte está listo para asistirte. Completa el formulario y te responderemos lo antes posible.</p>
+    </section>
+
+    <!-- CONTACT FORM -->
+    <div class="content-wrapper">
+
+        <div class="contact-card">
+            <h2><span class="section-icon"><i class="fas fa-paper-plane"></i></span> Envíanos un mensaje</h2>
+
+            <div class="form-message" id="formMessage" role="status" aria-live="polite"></div>
+
+            <form id="contactForm" method="POST" action="php/soporte/enviar_contacto.php">
+                <div class="form-group">
+                    <label for="contactEmail"><i class="fas fa-at"></i> Correo de Soporte</label>
+                    <input type="email" id="contactEmail" name="correo_destino" value="soporte@bddcomando.net" readonly>
+                </div>
+
+                <div class="form-group">
+                    <label for="contactName"><i class="fas fa-user"></i> Tu Nombre</label>
+                    <input type="text" id="contactName" name="nombre" required placeholder="Tu nombre completo">
+                </div>
+
+                <div class="form-group">
+                    <label for="contactUserEmail"><i class="fas fa-envelope"></i> Tu Correo Electrónico</label>
+                    <input type="email" id="contactUserEmail" name="correo_remitente" required placeholder="correo@ejemplo.com">
+                </div>
+
+                <div class="form-group">
+                    <label for="contactSubject"><i class="fas fa-tag"></i> Asunto</label>
+                    <input type="text" id="contactSubject" name="asunto" required placeholder="¿En qué podemos ayudarte?">
+                </div>
+
+                <div class="form-group">
+                    <label for="contactDesc"><i class="fas fa-align-left"></i> Descripción</label>
+                    <textarea id="contactDesc" name="descripcion" required placeholder="Describe tu consulta, sugerencia o problema con el mayor detalle posible..."></textarea>
+                </div>
+
+                <button type="submit" class="btn-submit" id="submitBtn">
+                    <i class="fas fa-paper-plane"></i>
+                    <span>Enviar Mensaje</span>
+                </button>
+            </form>
+        </div>
+
+        <!-- INFO CARDS -->
+        <div class="info-grid">
+            <div class="info-item">
+                <i class="fas fa-clock"></i>
+                <strong>Horario de Atención</strong>
+                <span>Lunes a Viernes<br>9:00 AM — 6:00 PM</span>
+            </div>
+            <div class="info-item">
+                <i class="fas fa-envelope"></i>
+                <strong>Correo Directo</strong>
+                <span><a href="mailto:soporte@bddcomando.net">soporte@bddcomando.net</a></span>
+            </div>
+            <div class="info-item">
+                <i class="fas fa-headset"></i>
+                <strong>Tiempo de Respuesta</strong>
+                <span>Máximo 24 horas hábiles</span>
+            </div>
+            <div class="info-item">
+                <i class="fas fa-book"></i>
+                <strong>Recursos</strong>
+                <span><a href="centro-de-ayuda.html">Centro de Ayuda</a> · <a href="api-docs.html">API Docs</a></span>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>&copy; 2026 AgendlyApp. Todos los derechos reservados. | <a href="terminos-de-uso.html">Términos de Uso</a> | <a href="politica-de-privacidad.html">Privacidad</a> | <a href="index.html">Inicio</a></p>
+    </footer>
+
+    <script>
+    /* ========== FORM HANDLING (serialización compatible; aviso arriba del form) ========== */
+    (function() {
+        function serializeForm(formEl) {
+            var parts = [];
+            var els = formEl.elements;
+            var i, el, tag, typ;
+            for (i = 0; i < els.length; i++) {
+                el = els[i];
+                if (!el.name || el.disabled) continue;
+                tag = (el.tagName || '').toLowerCase();
+                if (tag === 'input') {
+                    typ = (el.type || '').toLowerCase();
+                    if (typ === 'checkbox' || typ === 'radio') {
+                        if (!el.checked) continue;
+                    }
+                    if (typ === 'file') continue;
+                } else if (tag === 'button') {
+                    continue;
+                }
+                parts.push(encodeURIComponent(el.name) + '=' + encodeURIComponent(el.value));
+            }
+            return parts.join('&');
+        }
+
+        function showMsg(el, type, html) {
+            el.className = 'form-message ' + type;
+            el.style.display = '';
+            el.innerHTML = html;
+            try {
+                el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            } catch (e1) {
+                el.scrollIntoView(true);
+            }
+        }
+
+        var form = document.getElementById('contactForm');
+        var msg = document.getElementById('formMessage');
+        var btn = document.getElementById('submitBtn');
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Enviando...';
+            msg.className = 'form-message';
+            msg.style.display = 'none';
+            msg.innerHTML = '';
+
+            var xhr = new XMLHttpRequest();
+            xhr.open('POST', form.action, true);
+            xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded; charset=UTF-8');
+            xhr.setRequestHeader('X-Requested-With', 'XMLHttpRequest');
+
+            xhr.onreadystatechange = function() {
+                if (xhr.readyState !== 4) return;
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fas fa-paper-plane"></i> <span>Enviar Mensaje</span>';
+
+                var raw = (xhr.responseText || '').replace(/^\uFEFF/, '').trim();
+                var resp = null;
+
+                if (xhr.status >= 200 && xhr.status < 300 && raw.charAt(0) === '{') {
+                    try {
+                        resp = JSON.parse(raw);
+                    } catch (ex) {
+                        resp = null;
+                    }
+                }
+
+                if (resp && typeof resp.success !== 'undefined') {
+                    if (resp.success) {
+                        form.reset();
+                        document.getElementById('contactEmail').value = 'soporte@bddcomando.net';
+                        showMsg(msg, 'success', '<i class="fas fa-check-circle"></i> ' + (resp.message || 'Mensaje enviado.'));
+                    } else {
+                        showMsg(msg, 'error', '<i class="fas fa-times-circle"></i> ' + (resp.message || 'No se pudo enviar.'));
+                    }
+                    return;
+                }
+
+                var hint = xhr.status ? (' (código ' + xhr.status + ')') : '';
+                showMsg(msg, 'error', '<i class="fas fa-times-circle"></i> No se pudo leer la respuesta del servidor' + hint + '. Revisa la consola del navegador o escribe a soporte@bddcomando.net');
+            };
+
+            xhr.send(serializeForm(form));
+        });
+    })();
+    </script>
+
+</body>
+</html>

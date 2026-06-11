@@ -1,0 +1,13 @@
+[07-Apr-2026 16:35:19 America/Santiago] Error de conexión: SQLSTATE[28000] [1045] Access denied for user 'JJGestion_0x2'@'localhost' (using password: YES)
+[20-Apr-2026 18:27:59 America/Santiago] Register error: SQLSTATE[HY093]: Invalid parameter number
+[20-Apr-2026 18:33:16 America/Santiago] Register error: SQLSTATE[HY093]: Invalid parameter number
+[20-Apr-2026 19:23:42 America/Santiago] Register error: SQLSTATE[HY093]: Invalid parameter number
+[20-Apr-2026 19:23:48 America/Santiago] Register error: SQLSTATE[HY093]: Invalid parameter number
+[20-Apr-2026 19:36:39 America/Santiago] Register error: SQLSTATE[HY093]: Invalid parameter number
+[20-Apr-2026 19:37:28 America/Santiago] Register error: SQLSTATE[HY093]: Invalid parameter number
+[20-Apr-2026 19:37:39 America/Santiago] Register error: SQLSTATE[HY093]: Invalid parameter number
+[20-Apr-2026 19:42:44 America/Santiago] Register error: SQLSTATE[HY093]: Invalid parameter number
+[04-May-2026 19:30:34 America/Santiago] Register Verification Email: fallo al enviar a jasl_99@hotmail.com
+[04-May-2026 19:34:56 America/Santiago] Register Verification Email: fallo al enviar a jasl_99@hotmail.com
+[04-May-2026 19:39:55 America/Santiago] Register Verification Email: fallo al enviar a jasl_99@hotmail.com
+[04-May-2026 19:42:21 America/Santiago] Register Verification Email: fallo al enviar a jasl_99@hotmail.com

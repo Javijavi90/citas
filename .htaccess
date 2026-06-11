@@ -1,0 +1,8 @@
+# Cabeceras OWASP que Zoom valida en "URL de inicio" (Home URL)
+# Requiere mod_headers en Apache (habitual en cPanel).
+<IfModule mod_headers.c>
+ Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    # Relajada para landing con fuentes/CDN; ajusta si algo deja de cargar.
+    Header always set Content-Security-Policy "default-src 'self' https: data:; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; font-src 'self' https: data:; img-src 'self' data: https: blob:; connect-src 'self' https:; frame-ancestors 'self'; base-uri 'self'; form-action 'self'"
+</IfModule>
